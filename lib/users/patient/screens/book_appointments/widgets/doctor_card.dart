@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DoctorCard extends StatelessWidget {
   const DoctorCard({
@@ -24,22 +25,26 @@ class DoctorCard extends StatelessWidget {
         decoration: BoxDecoration(
           color:
               isSelected
-                  ? const Color(0xff931A23).withValues(alpha: 0.08)
+                  ? AppColors.primary.withValues(alpha: 0.08)
                   : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xff931A23) : Colors.grey.shade200,
+            color: isSelected ? AppColors.primary : Colors.grey.shade200,
             width: 1.5,
           ),
         ),
         child: Row(
           children: [
             CircleAvatar(
-              radius: 24,
-              backgroundColor: Colors.grey.shade200,
-              child: Icon(
-                Icons.person,
-                color: isSelected ? Color(0xff931A23) : Colors.black,
+              radius: 22,
+              backgroundColor:
+                  isSelected ? AppColors.primary : Colors.grey.shade200,
+              child: Text(
+                doctor.initials,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: isSelected ? Colors.white : Colors.grey[700],
+                ),
               ),
             ),
             const SizedBox(width: 10),
@@ -47,14 +52,19 @@ class DoctorCard extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     doctor.name!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     doctor.specialization!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],

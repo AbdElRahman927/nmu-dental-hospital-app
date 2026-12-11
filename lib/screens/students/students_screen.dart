@@ -2,11 +2,13 @@ import 'package:dentist_hospital_system/auth/main_auth/drawer_handler.dart';
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:dentist_hospital_system/screens/students/model/student_model.dart';
 import 'package:dentist_hospital_system/screens/students/widgets/student_card.dart';
-import 'package:dentist_hospital_system/screens/students/widgets/student_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/screens/students/widgets/student_filters.dart';
-import 'package:dentist_hospital_system/screens/students/widgets/student_search.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
 import 'package:dentist_hospital_system/screens/students/widgets/students_stats_row.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class StudentsScreen extends StatefulWidget {
   const StudentsScreen({super.key});
@@ -50,20 +52,11 @@ class _StudentsScreenState extends State<StudentsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       drawer: AppDrawerHandler(),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: const Text(
-          "Students",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Students"),
       body: Column(
         children: [
-          StudentSearchBar(
+          SearchHeader(
+            hint: "Search students...",
             onChanged: (value) => setState(() => searchQuery = value),
           ),
 
@@ -122,11 +115,17 @@ class _StudentsScreenState extends State<StudentsScreen> {
           Expanded(
             child:
                 filtered.isEmpty
-                    ? const StudentEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: filtered.length,
-                      itemBuilder: (_, i) => StudentCard(student: filtered[i]),
+                    ? const EmptyState(
+                      icon: Icons.school_outlined,
+                      title: "No students found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: filtered.length,
+                        itemBuilder:
+                            (_, i) => StudentCard(student: filtered[i]),
+                      ),
                     ),
           ),
         ],

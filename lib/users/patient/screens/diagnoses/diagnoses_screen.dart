@@ -1,9 +1,13 @@
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/model/diagnoses_model.dart';
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/widgets/diagnoses_card.dart';
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/widgets/diagnoses_details_sheet.dart';
-import 'package:dentist_hospital_system/users/patient/screens/diagnoses/widgets/diagnoses_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/widgets/diagnoses_header.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DiagnosesScreen extends StatefulWidget {
   const DiagnosesScreen({super.key});
@@ -21,7 +25,7 @@ class _DiagnosesScreenState extends State<DiagnosesScreen> {
       title: "Orthodontic Assessment",
       doctorName: "Dr. Ahmed Hassan",
       specialization: "Orthodontics",
-      date: DateTime(2026, 5, 10),
+      date: DateTime(2026, 4, 10),
       chiefComplaint: "Misaligned teeth",
       clinicalFindings: "Crowding in upper jaw",
       diagnosis: "Class II Malocclusion",
@@ -60,18 +64,9 @@ class _DiagnosesScreenState extends State<DiagnosesScreen> {
     final records = filtered;
 
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
+      backgroundColor: AppColors.pageBackground,
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: const Text(
-          "Diagnoses",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Diagnoses"),
 
       body: Column(
         children: [
@@ -79,22 +74,14 @@ class _DiagnosesScreenState extends State<DiagnosesScreen> {
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
+            child: AppSearchField(
+              hint: "Search diagnoses...",
+              fillColor: Colors.white,
               onChanged: (value) {
                 setState(() {
                   searchQuery = value;
                 });
               },
-              decoration: InputDecoration(
-                hintText: "Search diagnoses...",
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  borderSide: BorderSide.none,
-                ),
-              ),
             ),
           ),
 
@@ -103,29 +90,34 @@ class _DiagnosesScreenState extends State<DiagnosesScreen> {
           Expanded(
             child:
                 records.isEmpty
-                    ? const DiagnosisEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: records.length,
-                      itemBuilder: (_, index) {
-                        final diagnosis = records[index];
+                    ? const EmptyState(
+                      icon: Icons.medical_information_outlined,
+                      title: "No diagnoses found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: records.length,
+                        itemBuilder: (_, index) {
+                          final diagnosis = records[index];
 
-                        return DiagnosisCard(
-                          diagnosis: diagnosis,
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (_) {
-                                return DiagnosisDetailsSheet(
-                                  diagnosis: diagnosis,
-                                );
-                              },
-                            );
-                          },
-                        );
-                      },
+                          return DiagnosisCard(
+                            diagnosis: diagnosis,
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (_) {
+                                  return DiagnosisDetailsSheet(
+                                    diagnosis: diagnosis,
+                                  );
+                                },
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
           ),
         ],

@@ -1,5 +1,7 @@
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientAppointmentCard extends StatelessWidget {
   final AppointmentModel appointment;
@@ -34,7 +36,7 @@ class PatientAppointmentCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: const Color(0xff931A23),
+                backgroundColor: AppColors.primary,
 
                 child: Text(
                   appointment.doctor!.initials,
@@ -95,7 +97,10 @@ class PatientAppointmentCard extends StatelessWidget {
           const SizedBox(height: 18),
 
           /// INFO
-          _infoRow(Icons.calendar_month_outlined, appointment.date),
+          _infoRow(
+            Icons.calendar_month_outlined,
+            formatDateText(appointment.date),
+          ),
 
           const SizedBox(height: 10),
 
@@ -118,11 +123,11 @@ class PatientAppointmentCard extends StatelessWidget {
   Widget _infoRow(IconData icon, String? text) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: const Color(0xff931A23)),
+        Icon(icon, size: 18, color: AppColors.primary),
 
         const SizedBox(width: 10),
 
-        Text(text ?? '', style: const TextStyle(fontSize: 14)),
+        Expanded(child: Text(text ?? '', style: const TextStyle(fontSize: 14))),
       ],
     );
   }

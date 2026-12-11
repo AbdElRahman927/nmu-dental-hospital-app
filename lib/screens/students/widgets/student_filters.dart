@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class StudentFilterChips extends StatelessWidget {
   final List<String> filters;
@@ -28,7 +29,7 @@ class StudentFilterChips extends StatelessWidget {
               margin: const EdgeInsets.all(8),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: selected ? const Color(0xff931A23) : Colors.white,
+                color: selected ? AppColors.primary : Colors.white,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(

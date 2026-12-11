@@ -135,6 +135,8 @@ class _PatientRegistrationScreenState extends State<PatientRegistrationScreen> {
                   controller: passwordController,
                   obscure: isPasswordVisible,
                   suffix: IconButton(
+                    tooltip:
+                        isPasswordVisible ? 'Show password' : 'Hide password',
                     icon: Icon(
                       isPasswordVisible
                           ? Icons.visibility_off

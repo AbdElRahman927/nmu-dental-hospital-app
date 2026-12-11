@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class AppointmentStatsRow extends StatelessWidget {
   final int total;
@@ -35,7 +36,7 @@ class AppointmentStatsRow extends StatelessWidget {
           _divider(),
           _statItem("$scheduled", "Scheduled", Colors.blue),
           _divider(),
-          _statItem("$inProgress", "In Progress", const Color(0xff931A23)),
+          _statItem("$inProgress", "In Progress", AppColors.primary),
           _divider(),
           _statItem("$completed", "Completed", Colors.green),
         ],

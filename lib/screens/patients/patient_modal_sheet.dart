@@ -1,6 +1,8 @@
 import 'package:dentist_hospital_system/screens/patients/model/patient_model.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:dentist_hospital_system/screens/patients/patient_profile.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientModalSheet extends StatelessWidget {
   final PatientModel patient;
@@ -20,7 +22,7 @@ class PatientModalSheet extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 25,
-                  backgroundColor: const Color(0xff941419),
+                  backgroundColor: AppColors.primary,
                   child: Text(
                     patient.initials,
                     style: const TextStyle(
@@ -81,8 +83,8 @@ class PatientModalSheet extends StatelessWidget {
                 _row("Phone", patient.phone ?? '-'),
                 _row("Condition", patient.condition ?? '-'),
                 _row("Assigned Doctor", patient.assignedDoctorDisplayName),
-                _row("Last Visit", patient.lastVisit ?? '-'),
-                _row("Next Visit", patient.nextVisit ?? '-'),
+                _row("Last Visit", formatDateText(patient.lastVisit)),
+                _row("Next Visit", formatDateText(patient.nextVisit)),
               ],
             ),
           ),
@@ -105,7 +107,7 @@ class PatientModalSheet extends StatelessWidget {
                   Size(double.infinity, 50),
                 ),
                 backgroundColor: const WidgetStatePropertyAll(
-                  Color(0xff941419),
+                  AppColors.primary,
                 ),
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(

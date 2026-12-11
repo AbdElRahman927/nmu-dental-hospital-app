@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class ChatInputBar extends StatelessWidget {
   final TextEditingController controller;
@@ -62,7 +63,7 @@ class ChatInputBar extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: isSending ? null : onSend,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff941419),
+                  backgroundColor: AppColors.primary,
                   padding: EdgeInsets.zero,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),

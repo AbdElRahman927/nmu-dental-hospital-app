@@ -3,6 +3,7 @@ import 'package:dentist_hospital_system/widgets/common/details_card.dart';
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
 
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DoctorModalSheet extends StatelessWidget {
   final DoctorModel doctor;
@@ -23,7 +24,7 @@ class DoctorModalSheet extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 25,
-                  backgroundColor: const Color(0xff941419),
+                  backgroundColor: AppColors.primary,
                   child: Text(
                     doctor.initials,
                     style: const TextStyle(
@@ -140,7 +141,7 @@ class DoctorModalSheet extends StatelessWidget {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xff941419),
+                      backgroundColor: AppColors.primary,
                       minimumSize: const Size(double.infinity, 50),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),

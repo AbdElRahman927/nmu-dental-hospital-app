@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class RegisterTerms extends StatelessWidget {
   final bool value;
@@ -17,7 +18,7 @@ class RegisterTerms extends StatelessWidget {
         Checkbox(
           value: value,
           onChanged: onChanged,
-          activeColor: const Color(0xff941419),
+          activeColor: AppColors.primary,
         ),
         const Expanded(
           child: Text(

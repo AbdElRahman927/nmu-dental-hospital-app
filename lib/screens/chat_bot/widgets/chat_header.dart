@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/auth/main_auth/user_role.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class ChatHeader extends StatelessWidget {
   final UserRole role;
@@ -16,7 +17,7 @@ class ChatHeader extends StatelessWidget {
   Color get _roleColor {
     switch (role) {
       case UserRole.admin:
-        return const Color(0xff931A23);
+        return AppColors.primary;
       case UserRole.doctor:
         return Colors.blue;
       case UserRole.student:
@@ -49,7 +50,7 @@ class ChatHeader extends StatelessWidget {
           BoxShadow(
             blurRadius: 8,
             offset: Offset(0, 2),
-            color: Color(0x11000000),
+            color: AppColors.subtleShadow,
           ),
         ],
       ),
@@ -60,7 +61,7 @@ class ChatHeader extends StatelessWidget {
             height: 46,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xff941419), Color(0xffC92A2A)],
+                colors: [AppColors.primary, AppColors.primaryBright],
               ),
               borderRadius: BorderRadius.circular(14),
             ),

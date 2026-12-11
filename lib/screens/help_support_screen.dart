@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class HelpSupportScreen extends StatelessWidget {
   const HelpSupportScreen({super.key});
@@ -7,24 +9,7 @@ class HelpSupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[200],
-      appBar: AppBar(
-        elevation: 5,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.black,
-        surfaceTintColor: Colors.white,
-        iconTheme: IconThemeData(size: 28),
-        title: Row(
-          children: [
-            Image.asset(
-              "images/hospital.png",
-              scale: 12,
-              color: Color(0xff931A23),
-            ),
-            SizedBox(width: 10),
-            Text("Help & Support", style: TextStyle(color: Color(0xff931A23))),
-          ],
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Help & Support"),
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
@@ -32,11 +17,11 @@ class HelpSupportScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Color(0xff931A23),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: Color(0xff931A23).withValues(alpha: 0.3),
+                  color: AppColors.primary.withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: Offset(0, 4),
                 ),
@@ -87,7 +72,7 @@ class HelpSupportScreen extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: Color(0xff931A23), width: 1.5),
+                borderSide: BorderSide(color: AppColors.primary, width: 1.5),
               ),
               hintText: "Search help topics...",
               hintStyle: TextStyle(color: Colors.grey[400]),
@@ -260,10 +245,10 @@ class HelpSupportScreen extends StatelessWidget {
       leading: Container(
         padding: EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: Color(0xff931A23).withValues(alpha: 0.1),
+          color: AppColors.primary.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(Icons.help_outline, color: Color(0xff931A23), size: 18),
+        child: Icon(Icons.help_outline, color: AppColors.primary, size: 18),
       ),
       title: Text(
         question,
@@ -300,10 +285,10 @@ class HelpSupportScreen extends StatelessWidget {
         Container(
           padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Color(0xff931A23).withValues(alpha: 0.08),
+            color: AppColors.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 20, color: Color(0xff931A23)),
+          child: Icon(icon, size: 20, color: AppColors.primary),
         ),
         SizedBox(width: 14),
         Expanded(

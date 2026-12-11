@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class ChatTypingIndicator extends StatelessWidget {
   const ChatTypingIndicator({super.key});
@@ -41,7 +42,7 @@ class ChatTypingIndicator extends StatelessWidget {
       width: 8,
       height: 8,
       decoration: const BoxDecoration(
-        color: Color(0xff941419),
+        color: AppColors.primary,
         shape: BoxShape.circle,
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 enum PatientStatus { active, scheduled, completed, inactive }
 
@@ -23,7 +24,7 @@ extension PatientStatusUI on PatientStatus {
       case PatientStatus.active:
         return Colors.green;
       case PatientStatus.scheduled:
-        return const Color(0xff931A23);
+        return AppColors.primary;
       case PatientStatus.completed:
         return Colors.blue;
       case PatientStatus.inactive:

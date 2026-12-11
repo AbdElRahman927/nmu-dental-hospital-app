@@ -1,5 +1,9 @@
 import 'package:dentist_hospital_system/auth/main_auth/drawer_handler.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/users/patient/screens/patient_notifications_screen.dart';
+import 'package:dentist_hospital_system/widgets/dashboard/notification_bell.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_home/widgets/patient_header.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_home/widgets/quick_actions.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_home/widgets/upcoming_appointments.dart';
@@ -13,32 +17,32 @@ class PatientHomeScreen extends StatelessWidget {
       drawer: AppDrawerHandler(),
       backgroundColor: Colors.grey[100],
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: const Text(
-          "Patient Portal",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
+      appBar: BrandedAppBar(
+        title: "Patient Portal",
+        iconSize: 30,
+        actions: [
+          NotificationBell(
+            notifications: patientNotifications,
+            destination: (_) => const PatientNotificationsScreen(),
           ),
-        ),
-        iconTheme: const IconThemeData(color: Colors.black),
+        ],
       ),
 
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: const [
-          PatientHeader(),
+      body: LiveRefresh(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: const [
+            PatientHeader(),
 
-          SizedBox(height: 20),
+            SizedBox(height: 20),
 
-          QuickActions(),
+            QuickActions(),
 
-          SizedBox(height: 20),
+            SizedBox(height: 20),
 
-          UpcomingAppointments(),
-        ],
+            UpcomingAppointments(),
+          ],
+        ),
       ),
     );
   }

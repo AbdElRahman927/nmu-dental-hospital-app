@@ -4,10 +4,12 @@ import 'package:dentist_hospital_system/screens/patients/model/patient_model.dar
 import 'package:dentist_hospital_system/screens/patients/patient_modal_sheet.dart';
 import 'package:dentist_hospital_system/screens/patients/widgets/patients_stats_row.dart';
 import 'package:dentist_hospital_system/screens/patients/widgets/patient_card.dart';
-import 'package:dentist_hospital_system/screens/patients/widgets/patient_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/screens/patients/widgets/patient_filter_bar.dart';
-import 'package:dentist_hospital_system/screens/patients/widgets/patient_search.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class PatientsScreen extends StatefulWidget {
   const PatientsScreen({super.key});
@@ -66,21 +68,11 @@ class _PatientsScreenState extends State<PatientsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       drawer: AppDrawerHandler(),
-      appBar: AppBar(
-        elevation: 5,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.black,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(size: 28),
-        title: Row(
-          children: [
-            const Text("Patients", style: TextStyle(color: Color(0xff931A23))),
-          ],
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Patients"),
       body: Column(
         children: [
-          PatientSearchBar(
+          SearchHeader(
+            hint: "Search patients...",
             onChanged: (value) => setState(() => searchQuery = value),
           ),
           PatientStatsRow(
@@ -136,29 +128,34 @@ class _PatientsScreenState extends State<PatientsScreen> {
           Expanded(
             child:
                 visiblePatients.isEmpty
-                    ? const PatientEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      itemCount: visiblePatients.length,
-                      itemBuilder: (context, index) {
-                        final patient = visiblePatients[index];
-                        return PatientCard(
-                          patient: patient,
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(20),
+                    ? const EmptyState(
+                      icon: Icons.person_search_outlined,
+                      title: "No patients found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        itemCount: visiblePatients.length,
+                        itemBuilder: (context, index) {
+                          final patient = visiblePatients[index];
+                          return PatientCard(
+                            patient: patient,
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20),
+                                  ),
                                 ),
-                              ),
-                              builder:
-                                  (_) => PatientModalSheet(patient: patient),
-                            );
-                          },
-                        );
-                      },
+                                builder:
+                                    (_) => PatientModalSheet(patient: patient),
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
           ),
         ],

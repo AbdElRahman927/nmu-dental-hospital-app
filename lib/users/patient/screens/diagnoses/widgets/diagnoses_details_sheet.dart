@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/model/diagnoses_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DiagnosisDetailsSheet extends StatelessWidget {
   final DiagnosisModel diagnosis;
@@ -10,7 +11,7 @@ class DiagnosisDetailsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xffF4F7FB),
+        color: AppColors.pageBackground,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       height: MediaQuery.of(context).size.height * .85,
@@ -32,7 +33,7 @@ class DiagnosisDetailsSheet extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 26,
-                backgroundColor: const Color(0xff931A23),
+                backgroundColor: AppColors.primary,
                 child: Text(
                   diagnosis.title.substring(0, 1),
                   style: const TextStyle(

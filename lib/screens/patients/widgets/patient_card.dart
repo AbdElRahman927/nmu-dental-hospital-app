@@ -1,5 +1,7 @@
 import 'package:dentist_hospital_system/screens/patients/model/patient_model.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientCard extends StatelessWidget {
   final PatientModel patient;
@@ -29,7 +31,7 @@ class PatientCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 24,
-              backgroundColor: const Color(0xff931A23),
+              backgroundColor: AppColors.primary,
               child: Text(
                 patient.initials,
                 style: const TextStyle(
@@ -97,7 +99,7 @@ class PatientCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  patient.nextVisit ?? '',
+                  formatDateText(patient.nextVisit),
                   style: TextStyle(fontSize: 11, color: Colors.grey[400]),
                 ),
               ],

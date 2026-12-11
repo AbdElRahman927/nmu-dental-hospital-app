@@ -78,7 +78,7 @@ final List<AppointmentModel> appointments = [
     title: 'Dental Cleaning',
     treatment: 'Routine Cleaning',
     location: 'General Dentistry Clinic',
-    date: '2026-05-10',
+    date: '2026-05-05',
     time: '09:00 AM',
     state: 'Completed',
     notes: 'Routine cleaning completed successfully.',
@@ -106,7 +106,7 @@ final List<AppointmentModel> appointments = [
     title: 'Composite Filling Review',
     treatment: 'Restoration Follow-up',
     location: 'Restorative Dentistry Unit',
-    date: '2026-05-11',
+    date: '2026-05-04',
     time: '01:00 PM',
     state: 'Completed',
     notes: 'Healing process looks excellent.',
@@ -136,7 +136,7 @@ final List<AppointmentModel> appointments = [
     time: '02:30 PM',
     state: 'Confirmed',
     notes: 'First orthodontic evaluation.',
-    patient: patients[9], // Mariam Adel
+    patient: patients[9], // Nada Kamal
     doctor: doctors[0], // Dr. Ahmed Hassan
     student: students[7], // Mariam Adel
   ),
@@ -197,11 +197,11 @@ final List<PatientModel> patients = [
     medicalHistory: 'Orthodontic treatment',
     notes: 'Needs follow-up after 2 weeks',
     condition: 'Orthodontic treatment',
-    lastVisit: '2026-04-10',
-    nextVisit: '2026-04-24',
+    lastVisit: '2026-04-30',
+    nextVisit: '2026-05-08',
     state: 'Active',
     assignedDoctorName: 'Dr. Ahmed Hassan',
-    assignedDoctorSpecialization: 'Orthodontist',
+    assignedDoctorSpecialization: 'Orthodontics',
     appointments: myappointments,
   ),
   PatientModel(
@@ -215,11 +215,10 @@ final List<PatientModel> patients = [
     notes: 'Pain improved',
     condition: 'Root canal',
     lastVisit: '2026-04-08',
-    nextVisit: '2026-04-15',
+    nextVisit: '2026-05-08',
     state: 'Scheduled',
     assignedDoctorName: 'Dr. Karim Youssef',
     assignedDoctorSpecialization: 'Endodontics',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Omar Nabil',
@@ -231,12 +230,11 @@ final List<PatientModel> patients = [
     medicalHistory: 'Routine checkup',
     notes: 'Treatment completed successfully',
     condition: 'Checkup',
-    lastVisit: '2026-03-20',
-    nextVisit: '2026-05-10',
+    lastVisit: '2026-05-07',
+    nextVisit: '2026-06-07',
     state: 'Completed',
     assignedDoctorName: 'Dr. Sara Mohamed',
     assignedDoctorSpecialization: 'Prosthodontics',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Nourhan Mostafa',
@@ -249,11 +247,10 @@ final List<PatientModel> patients = [
     notes: 'No current complaints',
     condition: 'Periodontal care',
     lastVisit: '2026-04-05',
-    nextVisit: '2026-04-19',
+    nextVisit: '2026-05-20',
     state: 'Active',
     assignedDoctorName: 'Dr. Nadia Farouk',
     assignedDoctorSpecialization: 'Periodontics',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Abdullah Samy',
@@ -270,7 +267,6 @@ final List<PatientModel> patients = [
     state: 'Scheduled',
     assignedDoctorName: 'Dr. Tarek Mansour',
     assignedDoctorSpecialization: 'Oral Surgery',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Fatma Ibrahim',
@@ -282,12 +278,11 @@ final List<PatientModel> patients = [
     medicalHistory: 'Regular cleaning',
     notes: 'Excellent oral hygiene',
     condition: 'Routine cleaning',
-    lastVisit: '2026-04-22',
-    nextVisit: '2026-05-10',
+    lastVisit: '2026-05-05',
+    nextVisit: '2026-06-05',
     state: 'Active',
     assignedDoctorName: 'Dr. Mona Rashid',
     assignedDoctorSpecialization: 'Cosmetic Dentistry',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Ahmed Salah',
@@ -300,11 +295,10 @@ final List<PatientModel> patients = [
     notes: 'Follow-up after crown fitting',
     condition: 'Crown placement',
     lastVisit: '2026-04-18',
-    nextVisit: '2026-05-11',
+    nextVisit: '2026-05-10',
     state: 'Active',
     assignedDoctorName: 'Dr. Sara Mohamed',
     assignedDoctorSpecialization: 'Prosthodontics',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Reem Khaled',
@@ -316,12 +310,11 @@ final List<PatientModel> patients = [
     medicalHistory: 'Composite filling',
     notes: 'Sensitivity reduced',
     condition: 'Restorative care',
-    lastVisit: '2026-04-25',
-    nextVisit: '2026-05-11',
+    lastVisit: '2026-05-04',
+    nextVisit: '2026-06-04',
     state: 'Completed',
     assignedDoctorName: 'Dr. Karim Youssef',
     assignedDoctorSpecialization: 'Endodontics',
-    appointments: myappointments,
   ),
   PatientModel(
     name: 'Youssef Ramadan',
@@ -338,11 +331,10 @@ final List<PatientModel> patients = [
     state: 'Active',
     assignedDoctorName: 'Dr. Hossam El-Din',
     assignedDoctorSpecialization: 'Radiology',
-    appointments: myappointments,
   ),
   PatientModel(
-    name: 'Mariam Adel',
-    email: 'mariam.adel@gmail.com',
+    name: 'Nada Kamal',
+    email: 'nada.kamal@gmail.com',
     id: 'P-2026-0306',
     phone: '+20 100 111 2233',
     age: '20',
@@ -354,8 +346,7 @@ final List<PatientModel> patients = [
     nextVisit: '2026-05-13',
     state: 'Scheduled',
     assignedDoctorName: 'Dr. Ahmed Hassan',
-    assignedDoctorSpecialization: 'Orthodontist',
-    appointments: myappointments,
+    assignedDoctorSpecialization: 'Orthodontics',
   ),
 ];
 final List<StudentModel> students = [
@@ -477,13 +468,13 @@ final List<DoctorModel> doctors = [
     name: 'Dr. Ahmed Hassan',
     email: 'ahmed.hassan@nmu.edu.eg',
     phone: '+20 101 234 5678',
-    specialization: 'Orthodontist',
+    specialization: 'Orthodontics',
     license: 'LIC-2015-0234',
     experience: '10 Years',
     department: 'Orthodontics',
     numOfPatients: 142,
     numOfAppointments: 18,
-    numOfStudents: 8,
+    numOfStudents: 2, // Ahmed Samir and Mariam Adel
     state: 'Active',
     lastActive: '2 min ago',
   ),
@@ -587,38 +578,39 @@ final List<DoctorModel> doctors = [
   ),
 ];
 
+/// The demo patient's (patients[0]) own appointments, newest first.
+/// Today's visit is APT-2026-001 above; the root canal visit led to
+/// prescription PR-002 in the patient's prescriptions.
 final List<AppointmentModel> myappointments = [
   AppointmentModel(
-    id: '1',
-
+    id: 'APT-2026-001',
     doctor: DoctorModel(
       name: 'Dr. Ahmed Hassan',
       specialization: 'Orthodontics',
     ),
-    date: "15 May 2026",
-    time: "10:30 AM",
-    location: "Dental Clinic A",
-
-    state: 'Confirmed',
+    date: '2026-05-08',
+    time: '10:00 AM',
+    location: 'Orthodontics Clinic - Room 101',
+    state: 'Scheduled',
   ),
-
   AppointmentModel(
     doctor: DoctorModel(
-      name: "Dr. Sara Mohamed",
-      specialization: "Periodontics",
+      name: 'Dr. Nadia Farouk',
+      specialization: 'Periodontics',
     ),
-    date: "20 May 2026",
-    time: "12:00 PM",
-    location: "Dental Clinic B",
-
-    state: 'InProgress',
+    date: '2026-05-20',
+    time: '12:00 PM',
+    location: 'Periodontics Unit',
+    state: 'Confirmed',
   ),
-
   AppointmentModel(
-    doctor: DoctorModel(name: "Dr. Mohamed Ali", specialization: "Endodontics"),
-    date: "7 May 2026",
-    time: "9:00 AM",
-    location: "Dental Clinic C",
-    state: 'completed',
+    doctor: DoctorModel(
+      name: 'Dr. Karim Youssef',
+      specialization: 'Endodontics',
+    ),
+    date: '2026-04-30',
+    time: '09:00 AM',
+    location: 'Endodontics Clinic',
+    state: 'Completed',
   ),
 ];

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientAppointmentsHeader extends StatelessWidget {
   final int total;
@@ -13,7 +14,7 @@ class PatientAppointmentsHeader extends StatelessWidget {
       padding: const EdgeInsets.all(20),
 
       decoration: BoxDecoration(
-        color: const Color(0xff931A23),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(24),
       ),
 

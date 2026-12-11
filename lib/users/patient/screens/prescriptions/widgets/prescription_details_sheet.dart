@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/model/prescription_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PrescriptionDetailsSheet extends StatelessWidget {
   final PrescriptionModel prescription;
@@ -29,7 +30,7 @@ class PrescriptionDetailsSheet extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 26,
-                backgroundColor: const Color(0xff931A23),
+                backgroundColor: AppColors.primary,
                 child: Text(
                   prescription.title.isNotEmpty
                       ? prescription.title.substring(0, 1).toUpperCase()

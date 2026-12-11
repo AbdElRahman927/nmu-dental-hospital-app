@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientAppointmentsFilterTabs extends StatelessWidget {
   final List<String> filters;
@@ -35,7 +36,7 @@ class PatientAppointmentsFilterTabs extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
 
               decoration: BoxDecoration(
-                color: selected ? const Color(0xff931A23) : Colors.white,
+                color: selected ? AppColors.primary : Colors.white,
 
                 borderRadius: BorderRadius.circular(30),
 

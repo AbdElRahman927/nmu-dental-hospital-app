@@ -3,11 +3,13 @@ import 'package:dentist_hospital_system/screens/chat_bot/controller/chat_control
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_empty_state.dart';
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_typing_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_bubble.dart';
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_header.dart';
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_input_bar.dart';
 import 'package:dentist_hospital_system/screens/chat_bot/widgets/chat_role_prompts.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class AiChatScreen extends StatefulWidget {
   final UserRole role;
@@ -89,17 +91,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
     final prompts = chatPromptsForRole(widget.role);
 
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        elevation: 1,
-        iconTheme: const IconThemeData(color: Color(0xff931A23)),
-        title: const Text(
-          'AI Assistant',
-          style: TextStyle(color: Color(0xff931A23)),
-        ),
-      ),
+      backgroundColor: AppColors.pageBackground,
+      appBar: const BrandedAppBar(title: "AI Assistant"),
       body: Column(
         children: [
           ChatHeader(

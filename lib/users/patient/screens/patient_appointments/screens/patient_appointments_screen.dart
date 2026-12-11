@@ -1,11 +1,13 @@
 import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/widgets/patient_appointment_card.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/widgets/patient_appointments_empty.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/widgets/patient_appointments_filter_tabs.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/widgets/patient_appointments_header.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/widgets/patient_appointments_search.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class PatientAppointmentsScreen extends StatefulWidget {
   const PatientAppointmentsScreen({super.key});
@@ -24,7 +26,7 @@ class _PatientAppointmentsScreenState extends State<PatientAppointmentsScreen> {
     "All",
     "Scheduled",
     "Confirmed",
-    "InProgress",
+    "In Progress",
     "Completed",
     "Cancelled",
   ];
@@ -54,28 +56,23 @@ class _PatientAppointmentsScreenState extends State<PatientAppointmentsScreen> {
 
     return Scaffold(
       backgroundColor: Colors.grey[100],
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        title: const Text(
-          "My Appointments",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "My Appointments"),
 
       body: Column(
         children: [
           PatientAppointmentsHeader(total: myappointments.length),
 
-          PatientAppointmentsSearch(
-            onChanged: (value) {
-              setState(() {
-                search = value;
-              });
-            },
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: AppSearchField(
+              hint: "Search appointments...",
+              fillColor: Colors.white,
+              onChanged: (value) {
+                setState(() {
+                  search = value;
+                });
+              },
+            ),
           ),
 
           PatientAppointmentsFilterTabs(
@@ -91,16 +88,21 @@ class _PatientAppointmentsScreenState extends State<PatientAppointmentsScreen> {
           Expanded(
             child:
                 filtered.isEmpty
-                    ? const PatientAppointmentsEmpty()
-                    : ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      shrinkWrap: true,
-                      padding: const EdgeInsets.all(16),
-                      itemCount: filtered.length,
-                      itemBuilder:
-                          (_, index) => PatientAppointmentCard(
-                            appointment: filtered[index],
-                          ),
+                    ? const EmptyState(
+                      icon: Icons.calendar_month_outlined,
+                      title: "No appointments found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        scrollDirection: Axis.vertical,
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.all(16),
+                        itemCount: filtered.length,
+                        itemBuilder:
+                            (_, index) => PatientAppointmentCard(
+                              appointment: filtered[index],
+                            ),
+                      ),
                     ),
           ),
         ],

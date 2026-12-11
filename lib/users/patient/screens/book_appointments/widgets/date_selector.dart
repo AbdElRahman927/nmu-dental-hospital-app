@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DateSelector extends StatelessWidget {
   const DateSelector({
     super.key,
     required this.selectedDate,
     required this.onDatePicked,
+    required this.firstDate,
   });
+
+  /// The earliest day that can be booked.
+  final DateTime firstDate;
 
   final DateTime selectedDate;
   final Function(DateTime) onDatePicked;
@@ -18,8 +23,8 @@ class DateSelector extends StatelessWidget {
         final picked = await showDatePicker(
           context: context,
           initialDate: selectedDate,
-          firstDate: DateTime.now(),
-          lastDate: DateTime.now().add(const Duration(days: 30)),
+          firstDate: firstDate,
+          lastDate: firstDate.add(const Duration(days: 30)),
         );
 
         if (picked != null) onDatePicked(picked);
@@ -33,15 +38,19 @@ class DateSelector extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.calendar_today, color: Color(0xff931A23)),
+            const Icon(Icons.calendar_today, color: AppColors.primary),
             const SizedBox(width: 10),
-            Text(
-              DateFormat.yMMMMd().format(selectedDate),
-              style: const TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
+            Expanded(
+              child: Text(
+                DateFormat('d MMMM yyyy').format(selectedDate),
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
+            Icon(Icons.expand_more, color: Colors.grey[500]),
           ],
         ),
       ),

@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/screens/data/data.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
+import 'package:dentist_hospital_system/widgets/settings/settings_widgets.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class DoctorSettingsScreen extends StatefulWidget {
   const DoctorSettingsScreen({super.key});
@@ -18,336 +22,170 @@ class _DoctorSettingsScreenState extends State<DoctorSettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[200],
-      appBar: AppBar(
-        elevation: 5,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.black,
-        surfaceTintColor: Colors.white,
-        iconTheme: IconThemeData(size: 28),
-        title: Row(
-          children: [
-            Image.asset(
-              "images/hospital.png",
-              scale: 12,
-              color: Color(0xff931A23),
-            ),
-            SizedBox(width: 10),
-            Text("Settings", style: TextStyle(color: Color(0xff931A23))),
-          ],
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Settings"),
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          // Doctor info banner
-          Container(
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Color(0xff931A23),
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Color(0xff931A23).withValues(alpha: 0.3),
-                  blurRadius: 10,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: Colors.white.withValues(alpha: 0.2),
-                  child: Icon(
-                    Icons.medical_services_outlined,
-                    color: Colors.white,
-                    size: 28,
-                  ),
-                ),
-                SizedBox(width: 14),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Dr. Ahmed Hassan",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      "Prosthodontics",
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.white.withValues(alpha: 0.8),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+          SettingsBanner(
+            icon: Icons.medical_services_outlined,
+            title: doctors[0].name!,
+            subtitle: doctors[0].specialization!,
           ),
           SizedBox(height: 20),
 
-          _section("Appointment Settings"),
+          SettingsSectionTitle("Appointment Settings"),
           SizedBox(height: 10),
-          _card([
-            _tile(
-              Icons.timer_outlined,
-              Colors.blue,
-              "Appointment Duration",
-              "Default: 30 minutes",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.event_available_outlined,
-              Colors.green,
-              "Auto-Accept Appointments",
-              "New bookings auto-confirmed",
-              Switch(
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.timer_outlined,
+                color: Colors.blue,
+                title: "Appointment Duration",
+                subtitle: "Default: 30 minutes",
+              ),
+              SettingsSwitchTile(
+                icon: Icons.event_available_outlined,
+                color: Colors.green,
+                title: "Auto-Accept Appointments",
+                subtitle: "New bookings auto-confirmed",
                 value: autoAccept,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => autoAccept = v),
               ),
-            ),
-            _div(),
-            _tile(
-              Icons.block_outlined,
-              Colors.red,
-              "Blocked Time Slots",
-              "Manage unavailable times",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.repeat_outlined,
-              Colors.teal,
-              "Recurring Schedule",
-              "Set weekly availability",
-              _arrow(),
-            ),
-          ]),
+              SettingsTile(
+                icon: Icons.block_outlined,
+                color: Colors.red,
+                title: "Blocked Time Slots",
+                subtitle: "Manage unavailable times",
+              ),
+              SettingsTile(
+                icon: Icons.repeat_outlined,
+                color: Colors.teal,
+                title: "Recurring Schedule",
+                subtitle: "Set weekly availability",
+              ),
+            ],
+          ),
           SizedBox(height: 20),
 
-          _section("Notifications"),
+          SettingsSectionTitle("Notifications"),
           SizedBox(height: 10),
-          _card([
-            _tile(
-              Icons.alarm_outlined,
-              Color(0xff931A23),
-              "Appointment Reminders",
-              "15 min before each appointment",
-              Switch(
+          SettingsCard(
+            children: [
+              SettingsSwitchTile(
+                icon: Icons.alarm_outlined,
+                color: AppColors.primary,
+                title: "Appointment Reminders",
+                subtitle: "15 min before each appointment",
                 value: apptReminders,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => apptReminders = v),
               ),
-            ),
-            _div(),
-            _tile(
-              Icons.person_outline,
-              Colors.orange,
-              "Patient Alerts",
-              "New bookings & cancellations",
-              Switch(
+              SettingsSwitchTile(
+                icon: Icons.person_outline,
+                color: Colors.orange,
+                title: "Patient Alerts",
+                subtitle: "New bookings & cancellations",
                 value: patientAlerts,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => patientAlerts = v),
               ),
-            ),
-            _div(),
-            _tile(
-              Icons.notifications_outlined,
-              Colors.blue,
-              "Push Notifications",
-              "In-app alerts",
-              Switch(
+              SettingsSwitchTile(
+                icon: Icons.notifications_outlined,
+                color: Colors.blue,
+                title: "Push Notifications",
+                subtitle: "In-app alerts",
                 value: pushNotif,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => pushNotif = v),
               ),
-            ),
-            _div(),
-            _tile(
-              Icons.email_outlined,
-              Colors.purple,
-              "Email Notifications",
-              "Daily schedule summary",
-              Switch(
+              SettingsSwitchTile(
+                icon: Icons.email_outlined,
+                color: Colors.purple,
+                title: "Email Notifications",
+                subtitle: "Daily schedule summary",
                 value: emailNotif,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => emailNotif = v),
               ),
-            ),
-          ]),
+            ],
+          ),
           SizedBox(height: 20),
 
-          _section("Clinical"),
+          SettingsSectionTitle("Clinical"),
           SizedBox(height: 10),
-          _card([
-            _tile(
-              Icons.note_alt_outlined,
-              Color(0xff931A23),
-              "Note Templates",
-              "Manage clinical note templates",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.folder_outlined,
-              Colors.indigo,
-              "Patient File Preferences",
-              "Default view & sorting",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.school_outlined,
-              Colors.orange,
-              "Student Supervision",
-              "Evaluation preferences",
-              _arrow(),
-            ),
-          ]),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.note_alt_outlined,
+                color: AppColors.primary,
+                title: "Note Templates",
+                subtitle: "Manage clinical note templates",
+              ),
+              SettingsTile(
+                icon: Icons.folder_outlined,
+                color: Colors.indigo,
+                title: "Patient File Preferences",
+                subtitle: "Default view & sorting",
+              ),
+              SettingsTile(
+                icon: Icons.school_outlined,
+                color: Colors.orange,
+                title: "Student Supervision",
+                subtitle: "Evaluation preferences",
+              ),
+            ],
+          ),
           SizedBox(height: 20),
 
-          _section("Account"),
+          SettingsSectionTitle("Account"),
           SizedBox(height: 10),
-          _card([
-            _tile(
-              Icons.lock_outline,
-              Colors.blue,
-              "Change Password",
-              "",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.dark_mode_outlined,
-              Colors.blueGrey,
-              "Dark Mode",
-              "Switch to dark theme",
-              Switch(
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.lock_outline,
+                color: Colors.blue,
+                title: "Change Password",
+              ),
+              SettingsSwitchTile(
+                icon: Icons.dark_mode_outlined,
+                color: Colors.blueGrey,
+                title: "Dark Mode",
+                subtitle: "Switch to dark theme",
                 value: darkMode,
-                activeThumbColor: Color(0xff931A23),
                 onChanged: (v) => setState(() => darkMode = v),
               ),
-            ),
-            _div(),
-            _tile(
-              Icons.language_outlined,
-              Colors.teal,
-              "Language",
-              "English",
-              _arrow(),
-            ),
-          ]),
+              SettingsTile(
+                icon: Icons.language_outlined,
+                color: Colors.teal,
+                title: "Language",
+                subtitle: "English",
+              ),
+            ],
+          ),
           SizedBox(height: 20),
 
-          _section("About"),
+          SettingsSectionTitle("About"),
           SizedBox(height: 10),
-          _card([
-            _tile(
-              Icons.info_outline,
-              Colors.grey,
-              "App Version",
-              "v1.0.0",
-              SizedBox.shrink(),
-            ),
-            _div(),
-            _tile(
-              Icons.help_outline,
-              Colors.grey,
-              "Help & Support",
-              "",
-              _arrow(),
-            ),
-            _div(),
-            _tile(
-              Icons.privacy_tip_outlined,
-              Colors.grey,
-              "Privacy Policy",
-              "",
-              _arrow(),
-            ),
-          ]),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.info_outline,
+                color: Colors.grey,
+                title: "App Version",
+                subtitle: "v1.0.0",
+                trailing: SizedBox.shrink(),
+              ),
+              SettingsTile(
+                icon: Icons.help_outline,
+                color: Colors.grey,
+                title: "Help & Support",
+              ),
+              SettingsTile(
+                icon: Icons.privacy_tip_outlined,
+                color: Colors.grey,
+                title: "Privacy Policy",
+              ),
+            ],
+          ),
           SizedBox(height: 30),
         ],
       ),
     );
   }
-
-  Widget _section(String t) => Padding(
-    padding: EdgeInsets.only(left: 4),
-    child: Text(
-      t,
-      style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        color: Colors.grey[800],
-      ),
-    ),
-  );
-
-  Widget _card(List<Widget> c) => Container(
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.grey.withValues(alpha: 0.15),
-          blurRadius: 6,
-          offset: Offset(0, 2),
-        ),
-      ],
-    ),
-    child: Column(children: c),
-  );
-
-  Widget _tile(
-    IconData icon,
-    Color color,
-    String title,
-    String sub,
-    Widget trailing,
-  ) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    child: Row(
-      children: [
-        Container(
-          padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(icon, color: color, size: 22),
-        ),
-        SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-              ),
-              if (sub.isNotEmpty)
-                Text(
-                  sub,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[500]),
-                ),
-            ],
-          ),
-        ),
-        trailing,
-      ],
-    ),
-  );
-
-  Widget _div() => Divider(height: 1, indent: 60, color: Colors.grey[200]);
-  Widget _arrow() =>
-      Icon(Icons.chevron_right, color: Colors.grey[400], size: 24);
 }

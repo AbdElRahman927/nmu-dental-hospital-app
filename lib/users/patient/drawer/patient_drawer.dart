@@ -1,239 +1,94 @@
-import 'package:dentist_hospital_system/users/patient/drawer/patient_drawer_tile.dart';
-import 'package:dentist_hospital_system/users/patient/drawer/patient_section_label.dart';
-import 'package:dentist_hospital_system/users/patient/drawer/patient_drawer_header.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/patient_profile_screen.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_home/patient_home_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/users/patient/screens/patient_notifications_screen.dart';
+
+import 'package:dentist_hospital_system/screens/data/data.dart';
+import 'package:dentist_hospital_system/screens/help_support_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/book_appointments/book_appointment_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/diagnoses_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/screens/patient_appointments_screen.dart';
+import 'package:dentist_hospital_system/users/patient/screens/patient_home/patient_home_screen.dart';
+import 'package:dentist_hospital_system/users/patient/screens/patient_profile/patient_profile_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_settings/patient_settings_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/prescriptions_screen.dart';
-import 'package:dentist_hospital_system/screens/data/data.dart';
-import 'package:flutter/material.dart';
-import 'package:dentist_hospital_system/auth/main_auth/login_screen.dart';
-import 'package:dentist_hospital_system/auth/main_auth/session_manager.dart';
-import 'package:dentist_hospital_system/auth/main_auth/app_session.dart';
-
-// Screens
-import 'package:dentist_hospital_system/screens/help_support_screen.dart';
+import 'package:dentist_hospital_system/widgets/drawer/app_drawer.dart';
+import 'package:dentist_hospital_system/widgets/drawer/drawer_menu.dart';
 
 class PatientDrawer extends StatelessWidget {
   const PatientDrawer({super.key});
 
-  Future<void> logout(BuildContext context) async {
-    final navigator = Navigator.of(context);
-    await SessionManager.logout();
-    AppSession.currentRole = null;
-
-    navigator.pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-      (route) => false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Drawer(
-      backgroundColor: Colors.white,
-      child: SafeArea(
-        child: Column(
-          children: [
-            /// HEADER
-            const PatientDrawerHeader(),
+    // The demo session always shows the first patient in the mock data.
+    final patient = patients[0];
 
-            Divider(height: 1, color: Colors.grey[200]),
-
-            /// BODY
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                children: [
-                  /// MAIN FEATURES
-                  PatientSectionLabel(patients[0].name.toString()),
-
-                  PatientDrawerTile(
-                    text: "Dashboard",
-                    icon: const Icon(
-                      Icons.dashboard_outlined,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PatientHomeScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Book Appointment",
-                    icon: const Icon(
-                      Icons.add_circle_outline,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const BookAppointmentScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "My Appointments",
-                    icon: const Icon(
-                      Icons.calendar_month_outlined,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PatientAppointmentsScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Prescriptions",
-                    icon: const Icon(
-                      Icons.medical_services_outlined,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PrescriptionsScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Diagnoses",
-                    icon: const Icon(
-                      Icons.description_outlined,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const DiagnosesScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  const SizedBox(height: 8),
-                  Divider(height: 1, color: Colors.grey[200]),
-                  const SizedBox(height: 8),
-
-                  /// ACCOUNT
-                  const PatientSectionLabel("ACCOUNT"),
-
-                  PatientDrawerTile(
-                    text: "Profile",
-                    icon: const Icon(
-                      Icons.person_outline,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PatientProfileScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Notifications",
-                    icon: const Icon(
-                      Icons.notifications_none,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {},
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Settings",
-                    icon: const Icon(
-                      Icons.settings_outlined,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PatientSettingsScreen(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  PatientDrawerTile(
-                    text: "Help & Support",
-                    icon: const Icon(
-                      Icons.help_outline,
-                      color: Color(0xff931A23),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => HelpSupportScreen()),
-                      );
-                    },
-                  ),
-                ],
-              ),
+    return AppDrawer(
+      initials: patient.initials,
+      name: patient.name.toString(),
+      badges: [
+        DrawerBadge(
+          text: "Patient",
+          background: Colors.green.shade50,
+          foreground: Colors.green.shade700,
+        ),
+      ],
+      sections: [
+        DrawerMenuSection(
+          label: "MAIN MENU",
+          items: [
+            DrawerMenuItem(
+              title: "Dashboard",
+              icon: Icons.dashboard_outlined,
+              destination: (_) => const PatientHomeScreen(),
+              replaceCurrent: true,
             ),
-
-            /// LOGOUT
-            Divider(height: 1, color: Colors.grey[200]),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              child: InkWell(
-                onTap: () => logout(context),
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.logout, size: 20, color: Colors.red[700]),
-                      const SizedBox(width: 8),
-                      Text(
-                        "Sign Out",
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.red[700],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            DrawerMenuItem(
+              title: "Book Appointment",
+              icon: Icons.add_circle_outline,
+              destination: (_) => const BookAppointmentScreen(),
+            ),
+            DrawerMenuItem(
+              title: "My Appointments",
+              icon: Icons.calendar_month_outlined,
+              destination: (_) => const PatientAppointmentsScreen(),
+            ),
+            DrawerMenuItem(
+              title: "Prescriptions",
+              icon: Icons.medical_services_outlined,
+              destination: (_) => const PrescriptionsScreen(),
+            ),
+            DrawerMenuItem(
+              title: "Diagnoses",
+              icon: Icons.description_outlined,
+              destination: (_) => const DiagnosesScreen(),
             ),
           ],
         ),
-      ),
+        DrawerMenuSection(
+          label: "ACCOUNT",
+          items: [
+            DrawerMenuItem(
+              title: "Profile",
+              icon: Icons.person_outline,
+              destination: (_) => const PatientProfileScreen(),
+            ),
+            DrawerMenuItem(
+              title: "Notifications",
+              icon: Icons.notifications_none,
+              destination: (_) => const PatientNotificationsScreen(),
+            ),
+            DrawerMenuItem(
+              title: "Settings",
+              icon: Icons.settings_outlined,
+              destination: (_) => const PatientSettingsScreen(),
+            ),
+            DrawerMenuItem(
+              title: "Help & Support",
+              icon: Icons.help_outline,
+              destination: (_) => const HelpSupportScreen(),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

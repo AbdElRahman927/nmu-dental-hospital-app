@@ -1,5 +1,7 @@
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DoctorProfile extends StatelessWidget {
   final DoctorModel doctor;
@@ -9,18 +11,9 @@ class DoctorProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
+      backgroundColor: AppColors.pageBackground,
 
-      appBar: AppBar(
-        elevation: 2,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(color: Color(0xff931A23)),
-        title: const Text(
-          "Doctor Profile",
-          style: TextStyle(color: Color(0xff931A23)),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Doctor Profile"),
 
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -62,7 +55,7 @@ class DoctorProfile extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xff941419), Color(0xff2563EB)],
+          colors: [AppColors.primary, AppColors.accentBlue],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -76,7 +69,7 @@ class DoctorProfile extends StatelessWidget {
             child: Text(
               doctor.initials,
               style: const TextStyle(
-                color: Color(0xff941419),
+                color: AppColors.primary,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),

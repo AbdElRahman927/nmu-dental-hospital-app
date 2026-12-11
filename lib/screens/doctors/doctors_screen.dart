@@ -2,11 +2,13 @@ import 'package:dentist_hospital_system/auth/main_auth/drawer_handler.dart';
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:dentist_hospital_system/screens/doctors/widgets/doctor_card.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
-import 'package:dentist_hospital_system/screens/doctors/widgets/doctor_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/screens/doctors/widgets/doctor_filter_chips.dart';
-import 'package:dentist_hospital_system/screens/doctors/widgets/doctor_search_bar.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
 import 'package:dentist_hospital_system/screens/doctors/widgets/doctor_stats_row.dart';
 
 class DoctorsScreen extends StatefulWidget {
@@ -53,20 +55,11 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       drawer: AppDrawerHandler(),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: const Text(
-          "Doctors",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Doctors"),
       body: Column(
         children: [
-          DoctorSearchBar(
+          SearchHeader(
+            hint: "Search doctors...",
             onChanged: (value) => setState(() => searchQuery = value),
           ),
 
@@ -125,11 +118,16 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           Expanded(
             child:
                 filtered.isEmpty
-                    ? const DoctorEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: filtered.length,
-                      itemBuilder: (_, i) => DoctorCard(doctor: filtered[i]),
+                    ? const EmptyState(
+                      icon: Icons.person_search_outlined,
+                      title: "No doctors found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: filtered.length,
+                        itemBuilder: (_, i) => DoctorCard(doctor: filtered[i]),
+                      ),
                     ),
           ),
         ],
