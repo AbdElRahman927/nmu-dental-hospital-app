@@ -1,11 +1,11 @@
 {
-    "name": "dentist_hospital_system",
-    "short_name": "dentist_hospital_system",
+    "name": "NMU Dental Hospital",
+    "short_name": "NMU Dental",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "NMU Dental Hospital: multi-role clinic management app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
