@@ -2,6 +2,7 @@ import 'package:dentist_hospital_system/screens/patients/model/patient_model.dar
 import 'package:flutter/material.dart';
 import 'package:dentist_hospital_system/screens/students/model/student_model.dart';
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 enum AppointmentStatus {
   scheduled,
@@ -17,7 +18,7 @@ extension AppointmentStatusUI on AppointmentStatus {
       case AppointmentStatus.scheduled:
         return 'Scheduled';
       case AppointmentStatus.inProgress:
-        return 'InProgress';
+        return 'In Progress';
       case AppointmentStatus.completed:
         return 'Completed';
       case AppointmentStatus.cancelled:
@@ -32,7 +33,7 @@ extension AppointmentStatusUI on AppointmentStatus {
       case AppointmentStatus.scheduled:
         return Colors.blue;
       case AppointmentStatus.inProgress:
-        return const Color(0xff931A23);
+        return AppColors.primary;
       case AppointmentStatus.completed:
         return Colors.green;
       case AppointmentStatus.cancelled:

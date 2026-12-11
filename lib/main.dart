@@ -2,7 +2,9 @@ import 'package:dentist_hospital_system/auth/main_auth/app_session.dart';
 import 'package:dentist_hospital_system/auth/main_auth/session_manager.dart';
 import 'package:dentist_hospital_system/auth/main_auth/user_role.dart';
 import 'package:dentist_hospital_system/users/patient/screens/patient_home/patient_home_screen.dart';
+import 'package:dentist_hospital_system/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/app_width_limit.dart';
 import 'package:flutter/services.dart';
 import 'package:dentist_hospital_system/auth/main_auth/login_screen.dart';
 
@@ -33,6 +35,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'NMU Dental Hospital',
+      theme: AppTheme.light,
+      builder: (context, child) => AppWidthLimit(child: child!),
       home: _getStartScreen(),
     );
   }

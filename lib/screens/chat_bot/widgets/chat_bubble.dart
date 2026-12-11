@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/screens/chat_bot/models/chat_message.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class ChatBubble extends StatelessWidget {
   final ChatMessage message;
@@ -36,7 +37,7 @@ class ChatBubble extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         constraints: const BoxConstraints(maxWidth: 320),
         decoration: BoxDecoration(
-          color: isMine ? const Color(0xff941419) : Colors.white,
+          color: isMine ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(16),
             topRight: const Radius.circular(16),

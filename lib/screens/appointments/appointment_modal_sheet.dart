@@ -1,6 +1,8 @@
 import 'package:dentist_hospital_system/screens/appointments/appointment_profile.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class AppointmentModalSheet extends StatelessWidget {
   final AppointmentModel appointment;
@@ -79,7 +81,7 @@ class AppointmentModalSheet extends StatelessWidget {
             child: ListView(
               children: [
                 _row("Appointment ID", appointment.id),
-                _row("Date", appointment.date),
+                _row("Date", formatDateText(appointment.date)),
                 _row("Time", appointment.time),
                 _row("Doctor", appointment.doctorName),
                 _row("Treatment", appointment.treatmentLabel),
@@ -110,7 +112,7 @@ class AppointmentModalSheet extends StatelessWidget {
                   Size(double.infinity, 50),
                 ),
                 backgroundColor: const WidgetStatePropertyAll(
-                  Color(0xff941419),
+                  AppColors.primary,
                 ),
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(

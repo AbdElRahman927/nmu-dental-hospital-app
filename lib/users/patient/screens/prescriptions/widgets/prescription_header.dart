@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PrescriptionHeader extends StatelessWidget {
   final int total;
@@ -21,7 +22,7 @@ class PrescriptionHeader extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xff931A23), Color(0xffC92A2A)],
+          colors: [AppColors.primary, AppColors.primaryBright],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -32,7 +33,7 @@ class PrescriptionHeader extends StatelessWidget {
           const CircleAvatar(
             radius: 26,
             backgroundColor: Colors.white,
-            child: Icon(Icons.receipt_long_outlined, color: Color(0xff931A23)),
+            child: Icon(Icons.receipt_long_outlined, color: AppColors.primary),
           ),
           const SizedBox(width: 14),
           Expanded(

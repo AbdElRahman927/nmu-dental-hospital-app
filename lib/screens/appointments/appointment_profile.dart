@@ -1,8 +1,11 @@
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:dentist_hospital_system/screens/doctors/doctor_profile.dart';
 import 'package:dentist_hospital_system/screens/patients/patient_profile.dart';
 import 'package:dentist_hospital_system/screens/students/student_profile.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class AppointmentProfile extends StatelessWidget {
   final AppointmentModel appointment;
@@ -12,17 +15,8 @@ class AppointmentProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
-      appBar: AppBar(
-        elevation: 2,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(color: Color(0xff931A23)),
-        title: const Text(
-          "Appointment Profile",
-          style: TextStyle(color: Color(0xff931A23)),
-        ),
-      ),
+      backgroundColor: AppColors.pageBackground,
+      appBar: const BrandedAppBar(title: "Appointment Profile"),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -34,7 +28,11 @@ class AppointmentProfile extends StatelessWidget {
             title: "Appointment Details",
             children: [
               _infoRow(Icons.badge_outlined, "Appointment ID", appointment.id),
-              _infoRow(Icons.calendar_today_outlined, "Date", appointment.date),
+              _infoRow(
+                Icons.calendar_today_outlined,
+                "Date",
+                formatDateText(appointment.date),
+              ),
               _infoRow(Icons.watch_later_outlined, "Time", appointment.time),
               _infoRow(
                 Icons.place_outlined,
@@ -154,7 +152,7 @@ class AppointmentProfile extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xff941419), Color(0xff2563EB)],
+          colors: [AppColors.primary, AppColors.accentBlue],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -170,7 +168,7 @@ class AppointmentProfile extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff941419),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -223,7 +221,7 @@ class AppointmentProfile extends StatelessWidget {
       children: [
         _statCard(
           title: "Date",
-          value: appointment.date ?? '-',
+          value: formatDateText(appointment.date),
           icon: Icons.calendar_today,
           color: Colors.blue,
         ),
@@ -328,7 +326,7 @@ class AppointmentProfile extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 20,
-          backgroundColor: const Color(0xff941419),
+          backgroundColor: AppColors.primary,
           child: Text(
             avatarText,
             style: const TextStyle(

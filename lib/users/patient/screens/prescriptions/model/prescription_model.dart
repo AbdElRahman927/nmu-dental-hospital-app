@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 
 enum PrescriptionStatus { active, completed, expired }
 
@@ -52,7 +53,7 @@ class PrescriptionModel {
   });
 
   String get formattedDate {
-    return "${date.day}/${date.month}/${date.year}";
+    return formatDate(date);
   }
 
   String get medicinesPreview {

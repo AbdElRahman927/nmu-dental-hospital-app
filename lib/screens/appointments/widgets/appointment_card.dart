@@ -1,4 +1,5 @@
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:flutter/material.dart';
 
 class AppointmentCard extends StatelessWidget {
@@ -94,7 +95,7 @@ class AppointmentCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
-                          "${appointment.date ?? '-'} • ${appointment.time ?? '-'}",
+                          "${formatDateText(appointment.date)} • ${appointment.time ?? '-'}",
                           style: TextStyle(
                             fontSize: 12,
                             color: Colors.grey[500],

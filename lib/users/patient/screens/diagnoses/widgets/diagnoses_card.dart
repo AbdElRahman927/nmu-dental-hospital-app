@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/users/patient/screens/diagnoses/model/diagnoses_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DiagnosisCard extends StatelessWidget {
   final DiagnosisModel diagnosis;
@@ -35,7 +36,7 @@ class DiagnosisCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 24,
-              backgroundColor: const Color(0xff931A23),
+              backgroundColor: AppColors.primary,
               child: Text(
                 diagnosis.title.substring(0, 1),
                 style: const TextStyle(

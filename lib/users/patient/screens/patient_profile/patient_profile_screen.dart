@@ -1,11 +1,10 @@
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/widgets/patient_profile_card.dart';
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/widgets/patient_profile_action_row.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/widgets/patient_profile_header.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/widgets/patient_profile_info_row.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_profile/widgets/patient_profile_section.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
+import 'package:dentist_hospital_system/widgets/common/sign_out_button.dart';
+import 'package:dentist_hospital_system/widgets/profile/profile_widgets.dart';
 
 class PatientProfileScreen extends StatelessWidget {
   const PatientProfileScreen({super.key});
@@ -15,44 +14,38 @@ class PatientProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[200],
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 3,
-        surfaceTintColor: Colors.white,
-        title: const Text(
-          "My Profile",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "My Profile"),
 
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const PatientProfileHeader(),
+          ProfileHeaderCard(
+            initials: patients[0].initials,
+            name: patients[0].name.toString(),
+            badges: [
+              ProfileBadge(
+                text: "Patient ID: ${patients[0].id}",
+                color: AppColors.primary,
+              ),
+            ],
+          ),
 
           const SizedBox(height: 16),
 
           Row(
             children: [
-              Expanded(
-                child: PatientProfileStatCard(
-                  title: "Appointments",
-                  value: "${patients[0].appointments?.length}",
-                  icon: Icons.calendar_month_outlined,
-                ),
+              ProfileStatCard(
+                title: "Appointments",
+                value: "${patients[0].appointments?.length}",
+                icon: Icons.calendar_month_outlined,
               ),
 
               SizedBox(width: 10),
 
-              Expanded(
-                child: PatientProfileStatCard(
-                  title: "Visits",
-                  value: "${patients[0].appointments?.length}",
-                  icon: Icons.medical_services_outlined,
-                ),
+              ProfileStatCard(
+                title: "Visits",
+                value: "${patients[0].appointments?.length}",
+                icon: Icons.medical_services_outlined,
               ),
             ],
           ),
@@ -61,50 +54,46 @@ class PatientProfileScreen extends StatelessWidget {
 
           Row(
             children: const [
-              Expanded(
-                child: PatientProfileStatCard(
-                  title: "Prescriptions",
-                  value: "3",
-                  icon: Icons.receipt_long_outlined,
-                ),
+              ProfileStatCard(
+                title: "Prescriptions",
+                value: "3",
+                icon: Icons.receipt_long_outlined,
               ),
 
               SizedBox(width: 10),
 
-              Expanded(
-                child: PatientProfileStatCard(
-                  title: "Diagnoses",
-                  value: "2",
-                  icon: Icons.health_and_safety_outlined,
-                ),
+              ProfileStatCard(
+                title: "Diagnoses",
+                value: "2",
+                icon: Icons.health_and_safety_outlined,
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          PatientProfileSection(
+          ProfileSectionCard(
             title: "Personal Information",
             children: [
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.email_outlined,
                 label: "Email",
                 value: patients[0].email!,
               ),
 
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.phone_outlined,
                 label: "Phone",
                 value: patients[0].phone!,
               ),
 
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.person_outline,
                 label: "Gender",
                 value: patients[0].gender!,
               ),
 
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.cake_outlined,
                 label: "Date of Birth",
                 value: "15 May 2000",
@@ -114,22 +103,22 @@ class PatientProfileScreen extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          PatientProfileSection(
+          ProfileSectionCard(
             title: "Medical Information",
             children: const [
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.bloodtype_outlined,
                 label: "Blood Type",
                 value: "A+",
               ),
 
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.warning_amber_outlined,
                 label: "Allergies",
                 value: "Penicillin",
               ),
 
-              PatientProfileInfoRow(
+              ProfileInfoRow(
                 icon: Icons.favorite_outline,
                 label: "Chronic Diseases",
                 value: "None",
@@ -139,28 +128,28 @@ class PatientProfileScreen extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          PatientProfileSection(
+          ProfileSectionCard(
             title: "Quick Actions",
             children: [
-              PatientProfileActionRow(
+              ProfileActionRow(
                 icon: Icons.edit_outlined,
                 text: "Edit Profile",
-                color: const Color(0xff931A23),
+                color: AppColors.primary,
                 onTap: () {},
               ),
 
-              Divider(),
+              Divider(height: 1, color: Colors.grey[200]),
 
-              PatientProfileActionRow(
+              ProfileActionRow(
                 icon: Icons.lock_outline,
                 text: "Change Password",
                 color: Colors.blue,
                 onTap: () {},
               ),
 
-              Divider(),
+              Divider(height: 1, color: Colors.grey[200]),
 
-              PatientProfileActionRow(
+              ProfileActionRow(
                 icon: Icons.download_outlined,
                 text: "Download Medical Report",
                 color: Colors.green,
@@ -171,27 +160,7 @@ class PatientProfileScreen extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.red.shade50,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
-                Icon(Icons.logout, color: Colors.red),
-                SizedBox(width: 8),
-                Text(
-                  "Sign Out",
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const SignOutButton(),
 
           const SizedBox(height: 20),
         ],

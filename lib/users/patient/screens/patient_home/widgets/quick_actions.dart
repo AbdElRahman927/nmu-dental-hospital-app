@@ -2,6 +2,7 @@ import 'package:dentist_hospital_system/users/patient/screens/book_appointments/
 import 'package:dentist_hospital_system/users/patient/screens/patient_appointments/screens/patient_appointments_screen.dart';
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/prescriptions_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
@@ -86,7 +87,7 @@ class QuickActions extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Icon(icon, color: const Color(0xff931A23)),
+              Icon(icon, color: AppColors.primary),
               const SizedBox(height: 8),
               Text(label),
             ],

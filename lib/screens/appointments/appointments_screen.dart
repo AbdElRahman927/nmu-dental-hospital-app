@@ -2,13 +2,15 @@ import 'package:dentist_hospital_system/auth/main_auth/drawer_handler.dart';
 import 'package:dentist_hospital_system/screens/appointments/appointment_modal_sheet.dart';
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_model.dart';
 import 'package:dentist_hospital_system/screens/appointments/model/appointment_filters.dart';
-import 'package:dentist_hospital_system/screens/appointments/widgets/appointment_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/screens/appointments/widgets/appointment_card.dart';
 import 'package:dentist_hospital_system/screens/appointments/widgets/appointment_filter.dart';
-import 'package:dentist_hospital_system/screens/appointments/widgets/appointment_search_bar.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
 import 'package:dentist_hospital_system/screens/appointments/widgets/appointment_stats_row.dart';
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
 class AppointmentsScreen extends StatefulWidget {
   const AppointmentsScreen({super.key});
@@ -62,24 +64,11 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       drawer: AppDrawerHandler(),
-      appBar: AppBar(
-        elevation: 5,
-        backgroundColor: Colors.white,
-        shadowColor: Colors.black,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(size: 28),
-        title: Row(
-          children: [
-            const Text(
-              "Appointments",
-              style: TextStyle(color: Color(0xff931A23)),
-            ),
-          ],
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Appointments"),
       body: Column(
         children: [
-          AppointmentSearchBar(
+          SearchHeader(
+            hint: "Search appointments...",
             onChanged: (value) => setState(() => searchQuery = value),
           ),
           AppointmentStatsRow(
@@ -135,31 +124,36 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
           Expanded(
             child:
                 visibleAppointments.isEmpty
-                    ? const AppointmentEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      itemCount: visibleAppointments.length,
-                      itemBuilder: (context, index) {
-                        final appointment = visibleAppointments[index];
-                        return AppointmentCard(
-                          appointment: appointment,
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(20),
-                                ),
-                              ),
-                              builder:
-                                  (_) => AppointmentModalSheet(
-                                    appointment: appointment,
+                    ? const EmptyState(
+                      icon: Icons.event_busy_outlined,
+                      title: "No appointments found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        itemCount: visibleAppointments.length,
+                        itemBuilder: (context, index) {
+                          final appointment = visibleAppointments[index];
+                          return AppointmentCard(
+                            appointment: appointment,
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20),
                                   ),
-                            );
-                          },
-                        );
-                      },
+                                ),
+                                builder:
+                                    (_) => AppointmentModalSheet(
+                                      appointment: appointment,
+                                    ),
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
           ),
         ],

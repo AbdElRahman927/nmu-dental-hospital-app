@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientHeader extends StatelessWidget {
   const PatientHeader({super.key});
@@ -9,7 +10,7 @@ class PatientHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xff931A23),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -17,7 +18,7 @@ class PatientHeader extends StatelessWidget {
           const CircleAvatar(
             radius: 28,
             backgroundColor: Colors.white,
-            child: Icon(Icons.person, color: Color(0xff931A23)),
+            child: Icon(Icons.person, color: AppColors.primary),
           ),
 
           const SizedBox(width: 12),

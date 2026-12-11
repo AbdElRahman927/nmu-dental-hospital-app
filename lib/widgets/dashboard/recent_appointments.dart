@@ -1,94 +1,58 @@
-import 'package:dentist_hospital_system/screens/appointments/appointments_screen.dart';
-import 'package:dentist_hospital_system/screens/data/data.dart';
 import 'package:flutter/material.dart';
 
+import 'package:dentist_hospital_system/screens/appointments/appointments_screen.dart';
+import 'package:dentist_hospital_system/screens/data/data.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
+import 'package:dentist_hospital_system/widgets/dashboard/dashboard_list_row.dart';
+import 'package:dentist_hospital_system/widgets/dashboard/dashboard_section_card.dart';
+
+/// The latest appointments in the hospital schedule.
 class RecentAppointments extends StatelessWidget {
   const RecentAppointments({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Recent Appointments",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+    return DashboardSectionCard(
+      title: "Recent Appointments",
+      onViewAll:
+          () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const AppointmentsScreen()),
+          ),
+      children: [
+        for (final appointment in appointments.take(3))
+          DashboardListRow(
+            leading: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
               ),
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const AppointmentsScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "View All",
-                  style: TextStyle(
-                    color: Color(0xff931A23),
-                    fontWeight: FontWeight.bold,
-                  ),
+              child: const Icon(
+                Icons.event_note_outlined,
+                color: AppColors.primary,
+                size: 22,
+              ),
+            ),
+            title: appointment.patientName,
+            subtitle: appointment.treatment ?? appointment.title ?? '',
+            trailing: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  formatDateText(appointment.date),
+                  style: const TextStyle(fontSize: 12),
                 ),
-              ),
-            ],
+                Text(
+                  appointment.time ?? '',
+                  style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: 15),
-          ListView.builder(
-            physics: NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: 3,
-            itemBuilder: (context, index) {
-              return Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.watch_later_outlined,
-                            color: Color(0xff931A23),
-                          ),
-                          SizedBox(width: 10),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(appointments[index].patientName),
-                              Text(
-                                appointments[index].treatment ?? "No Treatment",
-                                style: TextStyle(color: Colors.grey[600]),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text("${appointments[index].date}"),
-                          Text("${appointments[index].time}"),
-                        ],
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 15),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
+      ],
     );
   }
 }

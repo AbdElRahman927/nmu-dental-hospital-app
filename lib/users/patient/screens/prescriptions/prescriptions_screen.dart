@@ -1,9 +1,13 @@
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/model/prescription_model.dart';
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/widgets/prescription_card.dart';
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/widgets/prescription_details_sheet.dart';
-import 'package:dentist_hospital_system/users/patient/screens/prescriptions/widgets/prescription_empty_state.dart';
+import 'package:dentist_hospital_system/widgets/common/empty_state.dart';
 import 'package:dentist_hospital_system/users/patient/screens/prescriptions/widgets/prescription_header.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/live_refresh.dart';
+import 'package:dentist_hospital_system/widgets/common/app_search_field.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PrescriptionsScreen extends StatefulWidget {
   const PrescriptionsScreen({super.key});
@@ -16,15 +20,15 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
   final List<PrescriptionModel> prescriptions = [
     PrescriptionModel(
       id: 'PR-001',
-      title: 'Orthodontic Follow-up',
+      title: 'Orthodontic Assessment',
       doctorName: 'Dr. Ahmed Hassan',
       doctorSpecialization: 'Orthodontics',
-      date: DateTime(2026, 5, 12),
+      date: DateTime(2026, 4, 10),
       diagnosis: 'Mild crowding and alignment adjustment',
       medicines: ['Painkiller', 'Mouth rinse'],
       dosageInstructions: 'Take after meals for 5 days',
-      notes: 'Return after 2 weeks for review',
-      status: PrescriptionStatus.active,
+      notes: 'Return after 4 weeks for review',
+      status: PrescriptionStatus.completed,
     ),
     PrescriptionModel(
       id: 'PR-002',
@@ -34,16 +38,16 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
       date: DateTime(2026, 4, 30),
       diagnosis: 'Post root canal treatment care',
       medicines: ['Antibiotic', 'Anti-inflammatory'],
-      dosageInstructions: 'Twice daily for 7 days',
+      dosageInstructions: 'Twice daily for 10 days',
       notes: 'Monitor swelling',
-      status: PrescriptionStatus.completed,
+      status: PrescriptionStatus.active,
     ),
     PrescriptionModel(
       id: 'PR-003',
       title: 'Gum Treatment',
       doctorName: 'Dr. Nadia Farouk',
       doctorSpecialization: 'Periodontics',
-      date: DateTime(2026, 3, 18),
+      date: DateTime(2026, 3, 15),
       diagnosis: 'Gingival inflammation',
       medicines: ['Gel', 'Vitamin supplement'],
       dosageInstructions: 'Apply once daily',
@@ -78,20 +82,8 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
     final visible = filtered;
 
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(color: Color(0xff931A23)),
-        title: const Text(
-          "Prescriptions",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      backgroundColor: AppColors.pageBackground,
+      appBar: const BrandedAppBar(title: "Prescriptions"),
       body: Column(
         children: [
           PrescriptionHeader(
@@ -102,49 +94,46 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
+            child: AppSearchField(
+              hint: "Search prescriptions...",
+              fillColor: Colors.white,
               onChanged: (v) => setState(() => searchQuery = v),
-              decoration: InputDecoration(
-                hintText: "Search prescriptions...",
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  borderSide: BorderSide.none,
-                ),
-              ),
             ),
           ),
           const SizedBox(height: 12),
           Expanded(
             child:
                 visible.isEmpty
-                    ? const PrescriptionEmptyState()
-                    : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                      itemCount: visible.length,
-                      itemBuilder: (context, index) {
-                        final prescription = visible[index];
-                        return PrescriptionCard(
-                          prescription: prescription,
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(22),
-                                ),
-                              ),
-                              builder:
-                                  (_) => PrescriptionDetailsSheet(
-                                    prescription: prescription,
+                    ? const EmptyState(
+                      icon: Icons.receipt_long_outlined,
+                      title: "No prescriptions found",
+                    )
+                    : LiveRefresh(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                        itemCount: visible.length,
+                        itemBuilder: (context, index) {
+                          final prescription = visible[index];
+                          return PrescriptionCard(
+                            prescription: prescription,
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(22),
                                   ),
-                            );
-                          },
-                        );
-                      },
+                                ),
+                                builder:
+                                    (_) => PrescriptionDetailsSheet(
+                                      prescription: prescription,
+                                    ),
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
           ),
         ],

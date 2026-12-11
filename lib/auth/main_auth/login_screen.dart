@@ -8,6 +8,7 @@ import 'package:dentist_hospital_system/auth/main_auth/demo_accounts.dart';
 import 'package:dentist_hospital_system/auth/main_auth/session_manager.dart';
 import 'package:dentist_hospital_system/auth/main_auth/user_role.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -142,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 /// EMAIL
                 TextField(
-                  cursorColor: Color(0xff941419),
+                  cursorColor: AppColors.primary,
                   controller: emailController,
                   decoration: _inputDecoration("Email", Icons.email_outlined),
                 ),
@@ -153,11 +154,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 TextField(
                   controller: passwordController,
                   obscureText: isPasswordVisible,
-                  cursorColor: Color(0xff941419),
+                  cursorColor: AppColors.primary,
                   decoration: _inputDecoration(
                     "Password",
                     Icons.lock_outline,
                     suffix: IconButton(
+                      tooltip:
+                          isPasswordVisible ? 'Show password' : 'Hide password',
                       icon: Icon(
                         isPasswordVisible
                             ? Icons.visibility_off
@@ -178,8 +181,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ElevatedButton(
                   onPressed: isLoading ? null : login,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff941419),
-                    disabledBackgroundColor: const Color(0xff941419),
+                    backgroundColor: AppColors.primary,
+                    disabledBackgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -215,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   child: const Text(
                     "Register as a patient",
-                    style: TextStyle(color: Color(0xff941419)),
+                    style: TextStyle(color: AppColors.primary),
                   ),
                 ),
               ],

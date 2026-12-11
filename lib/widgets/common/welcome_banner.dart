@@ -1,5 +1,6 @@
 import 'package:dentist_hospital_system/auth/main_auth/user_role.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class WelcomeBanner extends StatelessWidget {
   const WelcomeBanner({
@@ -20,14 +21,14 @@ class WelcomeBanner extends StatelessWidget {
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xff931A23), Color(0xffB52D38)],
+          colors: [AppColors.primary, AppColors.primaryLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Color(0xff931A23).withValues(alpha: 0.3),
+            color: AppColors.primary.withValues(alpha: 0.3),
             blurRadius: 10,
             offset: Offset(0, 4),
           ),
@@ -44,7 +45,7 @@ class WelcomeBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Good Morning 👋",
+                      "${_greeting()} 👋",
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.white.withValues(alpha: 0.85),
@@ -127,3 +128,11 @@ Widget _bannerStat(String value, String label) => Column(
     ),
   ],
 );
+
+/// "Good Morning", "Good Afternoon" or "Good Evening", by the time of day.
+String _greeting() {
+  final hour = DateTime.now().hour;
+  if (hour < 12) return 'Good Morning';
+  if (hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}

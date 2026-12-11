@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:dentist_hospital_system/screens/doctors/doctor_modal_sheet.dart';
 
 import 'package:dentist_hospital_system/screens/doctors/model/doctor_model.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class DoctorCard extends StatelessWidget {
   final DoctorModel? doctor;
@@ -31,7 +32,7 @@ class DoctorCard extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(
-              backgroundColor: const Color(0xff931A23),
+              backgroundColor: AppColors.primary,
               child: Text(
                 doctor!.initials,
                 style: TextStyle(

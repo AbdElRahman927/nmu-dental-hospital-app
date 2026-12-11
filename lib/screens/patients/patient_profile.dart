@@ -1,6 +1,10 @@
 import 'package:dentist_hospital_system/screens/doctors/doctor_profile.dart';
+import 'package:dentist_hospital_system/utils/date_format.dart';
 import 'package:dentist_hospital_system/screens/patients/model/patient_model.dart';
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
+import 'package:dentist_hospital_system/screens/data/data.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientProfile extends StatelessWidget {
   final PatientModel patient;
@@ -10,20 +14,8 @@ class PatientProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF4F7FB),
-      appBar: AppBar(
-        elevation: 2,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        iconTheme: const IconThemeData(color: Color(0xff931A23)),
-        title: const Text(
-          "Patient Profile",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      backgroundColor: AppColors.pageBackground,
+      appBar: const BrandedAppBar(title: "Patient Profile"),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -65,17 +57,17 @@ class PatientProfile extends StatelessWidget {
               _infoRow(
                 Icons.calendar_today_outlined,
                 "Last Visit",
-                patient.lastVisit,
+                formatDateText(patient.lastVisit),
               ),
               _infoRow(
                 Icons.event_available_outlined,
                 "Next Visit",
-                patient.nextVisit,
+                formatDateText(patient.nextVisit),
               ),
               _infoRow(
                 Icons.event_note_outlined,
                 "Appointments Count",
-                "${patient.appointmentsCount}",
+                "${_appointmentsCount(patient)}",
               ),
             ],
           ),
@@ -119,7 +111,7 @@ class PatientProfile extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xff941419), Color(0xff2563EB)],
+          colors: [AppColors.primary, AppColors.accentBlue],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -135,7 +127,7 @@ class PatientProfile extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff941419),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -189,15 +181,15 @@ class PatientProfile extends StatelessWidget {
       children: [
         _statCard(
           "Appointments",
-          "${patient.appointmentsCount}",
+          "${_appointmentsCount(patient)}",
           Icons.calendar_month_outlined,
           Colors.blue,
           width,
         ),
         const SizedBox(width: 12),
         _statCard(
-          "Visits",
-          patient.lastVisit == null || patient.lastVisit!.isEmpty ? "0" : "1+",
+          "Last Visit",
+          formatShortDateText(patient.lastVisit),
           Icons.local_hospital_outlined,
           Colors.green,
           width,
@@ -207,7 +199,7 @@ class PatientProfile extends StatelessWidget {
           "Status",
           patient.statusLabel,
           Icons.flag_outlined,
-          const Color(0xff931A23),
+          AppColors.primary,
           width,
         ),
       ],
@@ -313,7 +305,7 @@ class PatientProfile extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 20,
-          backgroundColor: const Color(0xff941419),
+          backgroundColor: AppColors.primary,
           child: Text(
             avatarText.isEmpty ? "D" : avatarText,
             style: const TextStyle(
@@ -373,3 +365,9 @@ class PatientProfile extends StatelessWidget {
     return '$first$last';
   }
 }
+
+/// The patient's own appointment list when the record has one (the demo
+/// patient), otherwise their appointments in the hospital schedule.
+int _appointmentsCount(PatientModel patient) =>
+    patient.appointments?.length ??
+    appointments.where((a) => a.patient?.id == patient.id).length;

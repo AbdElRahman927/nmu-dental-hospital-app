@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/widgets/common/branded_app_bar.dart';
 
-import 'package:dentist_hospital_system/users/patient/screens/patient_settings/widgets/patient_settings_banner.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_settings/widgets/patient_settings_card.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_settings/widgets/patient_settings_section.dart';
-import 'package:dentist_hospital_system/users/patient/screens/patient_settings/widgets/patient_settings_tile.dart';
+import 'package:dentist_hospital_system/widgets/settings/settings_widgets.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class PatientSettingsScreen extends StatefulWidget {
   const PatientSettingsScreen({super.key});
@@ -25,241 +24,196 @@ class _PatientSettingsScreenState extends State<PatientSettingsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[200],
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 3,
-        surfaceTintColor: Colors.white,
-        title: const Text(
-          "Settings",
-          style: TextStyle(
-            color: Color(0xff931A23),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      appBar: const BrandedAppBar(title: "Settings"),
 
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const PatientSettingsBanner(),
+          const SettingsBanner(
+            icon: Icons.person,
+            title: "Patient Account",
+            subtitle: "Manage your account preferences",
+          ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("Account"),
+          const SettingsSectionTitle("Account"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.person_outline,
-                color: const Color(0xff931A23),
+                color: AppColors.primary,
                 title: "Edit Profile",
                 subtitle: "Update your information",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.lock_outline,
                 color: Colors.blue,
                 title: "Change Password",
                 subtitle: "Update account password",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("Notifications"),
+          const SettingsSectionTitle("Notifications"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.calendar_month_outlined,
-                color: const Color(0xff931A23),
+                color: AppColors.primary,
                 title: "Appointment Reminders",
                 subtitle: "Receive appointment alerts",
-                trailing: Switch(
-                  value: appointmentReminder,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      appointmentReminder = v;
-                    });
-                  },
-                ),
+                value: appointmentReminder,
+                onChanged: (v) {
+                  setState(() {
+                    appointmentReminder = v;
+                  });
+                },
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.receipt_long_outlined,
                 color: Colors.green,
                 title: "Prescription Updates",
                 subtitle: "Receive medication updates",
-                trailing: Switch(
-                  value: prescriptionReminder,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      prescriptionReminder = v;
-                    });
-                  },
-                ),
+                value: prescriptionReminder,
+                onChanged: (v) {
+                  setState(() {
+                    prescriptionReminder = v;
+                  });
+                },
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.notifications_outlined,
                 color: Colors.orange,
                 title: "Push Notifications",
                 subtitle: "Enable app notifications",
-                trailing: Switch(
-                  value: pushNotifications,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      pushNotifications = v;
-                    });
-                  },
-                ),
+                value: pushNotifications,
+                onChanged: (v) {
+                  setState(() {
+                    pushNotifications = v;
+                  });
+                },
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.email_outlined,
                 color: Colors.blue,
                 title: "Email Notifications",
                 subtitle: "Receive emails",
-                trailing: Switch(
-                  value: emailNotifications,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      emailNotifications = v;
-                    });
-                  },
-                ),
+                value: emailNotifications,
+                onChanged: (v) {
+                  setState(() {
+                    emailNotifications = v;
+                  });
+                },
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("Privacy & Security"),
+          const SettingsSectionTitle("Privacy & Security"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.security_outlined,
                 color: Colors.indigo,
                 title: "Two-Factor Authentication",
                 subtitle: "Extra account protection",
-                trailing: Switch(
-                  value: twoFA,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      twoFA = v;
-                    });
-                  },
-                ),
+                value: twoFA,
+                onChanged: (v) {
+                  setState(() {
+                    twoFA = v;
+                  });
+                },
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.history_outlined,
                 color: Colors.teal,
                 title: "Login Activity",
                 subtitle: "View login history",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("Medical Preferences"),
+          const SettingsSectionTitle("Medical Preferences"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.contact_phone_outlined,
                 color: Colors.green,
                 title: "Emergency Contact",
                 subtitle: "Manage emergency contacts",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.share_outlined,
                 color: Colors.purple,
                 title: "Medical Data Sharing",
                 subtitle: "Consent preferences",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("App Preferences"),
+          const SettingsSectionTitle("App Preferences"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsSwitchTile(
                 icon: Icons.dark_mode_outlined,
                 color: Colors.blueGrey,
                 title: "Dark Mode",
                 subtitle: "Switch theme",
-                trailing: Switch(
-                  value: darkMode,
-                  activeThumbColor: const Color(0xff931A23),
-                  onChanged: (v) {
-                    setState(() {
-                      darkMode = v;
-                    });
-                  },
-                ),
+                value: darkMode,
+                onChanged: (v) {
+                  setState(() {
+                    darkMode = v;
+                  });
+                },
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.language_outlined,
                 color: Colors.blue,
                 title: "Language",
                 subtitle: "English",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          const PatientSettingsSection("About"),
+          const SettingsSectionTitle("About"),
 
           const SizedBox(height: 10),
 
-          PatientSettingsCard(
+          SettingsCard(
             children: [
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.info_outline,
                 color: Colors.grey,
                 title: "App Version",
@@ -267,24 +221,16 @@ class _PatientSettingsScreenState extends State<PatientSettingsScreen> {
                 trailing: const SizedBox(),
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.description_outlined,
                 color: Colors.grey,
                 title: "Terms & Conditions",
-                subtitle: "",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
 
-              const Divider(height: 1),
-
-              PatientSettingsTile(
+              SettingsTile(
                 icon: Icons.privacy_tip_outlined,
                 color: Colors.grey,
                 title: "Privacy Policy",
-                subtitle: "",
-                trailing: Icon(Icons.chevron_right, color: Colors.grey),
               ),
             ],
           ),

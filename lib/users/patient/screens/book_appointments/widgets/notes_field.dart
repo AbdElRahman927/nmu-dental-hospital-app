@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dentist_hospital_system/theme/app_colors.dart';
 
 class NotesField extends StatelessWidget {
   const NotesField({super.key});
@@ -22,7 +23,7 @@ class NotesField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: const Color(0xff931A23)),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
     );
