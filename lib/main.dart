@@ -1,14 +1,14 @@
-import 'package:dentist_hospital_system/Auth/main_auth/app_session.dart';
-import 'package:dentist_hospital_system/Auth/main_auth/session_manager.dart';
-import 'package:dentist_hospital_system/Auth/main_auth/user_role.dart';
-import 'package:dentist_hospital_system/Users/Patient/screens/Patient_main_screen/Patient_main_screen.dart';
+import 'package:dentist_hospital_system/auth/main_auth/app_session.dart';
+import 'package:dentist_hospital_system/auth/main_auth/session_manager.dart';
+import 'package:dentist_hospital_system/auth/main_auth/user_role.dart';
+import 'package:dentist_hospital_system/users/patient/screens/patient_home/patient_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'Auth/main_auth/login_screen.dart';
+import 'package:dentist_hospital_system/auth/main_auth/login_screen.dart';
 
-import 'Users/Admin/Screens/Admin_Dashboard.dart';
-import 'Users/Doctor/screens/Doctor_Dashboard.dart';
-import 'Users/Student/screens/Student_Dashboard.dart';
+import 'package:dentist_hospital_system/users/admin/screens/admin_dashboard.dart';
+import 'package:dentist_hospital_system/users/doctor/screens/doctor_dashboard.dart';
+import 'package:dentist_hospital_system/users/student/screens/student_dashboard.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,11 +44,11 @@ class MyApp extends StatelessWidget {
 
     switch (role!) {
       case UserRole.admin:
-        return const Admin_DashBoard();
+        return const AdminDashboard();
       case UserRole.doctor:
-        return const Doctor_DashBoard();
+        return const DoctorDashboard();
       case UserRole.student:
-        return const Student_DashBoard();
+        return const StudentDashboard();
       case UserRole.patient:
         return const PatientHomeScreen();
     }
