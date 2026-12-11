@@ -203,7 +203,9 @@ class DoctorDrawer extends StatelessWidget {
                     onTap:
                         () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (_) => HelpSupportScreen()),
+                          MaterialPageRoute(
+                            builder: (_) => HelpSupportScreen(),
+                          ),
                         ),
                   ),
                 ],

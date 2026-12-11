@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum DiagnosisStatus {
-  active,
-  resolved,
-  followUpRequired,
-}
+enum DiagnosisStatus { active, resolved, followUpRequired }
 
 extension DiagnosisStatusUI on DiagnosisStatus {
   String get label {

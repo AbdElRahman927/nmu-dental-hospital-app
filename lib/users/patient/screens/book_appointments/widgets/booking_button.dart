@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class BookingButton extends StatelessWidget {
-  const BookingButton({
-    super.key,
-    required this.onTap,
-  });
+  const BookingButton({super.key, required this.onTap});
 
   final VoidCallback onTap;
 
@@ -23,10 +20,7 @@ class BookingButton extends StatelessWidget {
         child: const Center(
           child: Text(
             "Confirm Appointment",
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
           ),
         ),
       ),

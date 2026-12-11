@@ -27,7 +27,10 @@ class StudentDrawerTile extends StatelessWidget {
               children: [
                 SizedBox(width: 30, height: 30, child: FittedBox(child: icon)),
                 SizedBox(width: 14),
-                Text(text, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+                Text(
+                  text,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
                 Spacer(),
                 Icon(Icons.chevron_right, size: 20, color: Colors.grey[400]),
               ],

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class DoctorNotificationsScreen extends StatefulWidget {
   const DoctorNotificationsScreen({super.key});
   @override
-  State<DoctorNotificationsScreen> createState() => _DoctorNotificationsScreenState();
+  State<DoctorNotificationsScreen> createState() =>
+      _DoctorNotificationsScreenState();
 }
 
 class _DoctorNotificationsScreenState extends State<DoctorNotificationsScreen> {

@@ -30,10 +30,7 @@ class PatientDrawerHeader extends StatelessWidget {
               children: [
                 const Text(
                   "Patient Name",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 2),
                 Container(

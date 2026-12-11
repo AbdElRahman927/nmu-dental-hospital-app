@@ -29,9 +29,7 @@ class StudentTable extends StatelessWidget {
         ontap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => const AppointmentsScreen(),
-            ),
+            MaterialPageRoute(builder: (context) => const AppointmentsScreen()),
           );
         },
       ),

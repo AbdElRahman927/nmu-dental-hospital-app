@@ -25,19 +25,13 @@ class PatientProfileStatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: const Color(0xff931A23),
-          ),
+          Icon(icon, color: const Color(0xff931A23)),
 
           const SizedBox(height: 8),
 
           Text(
             value.toString(),
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
 
           Text(title),

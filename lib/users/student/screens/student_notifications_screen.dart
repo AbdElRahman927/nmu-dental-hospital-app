@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class StudentNotificationsScreen extends StatefulWidget {
   const StudentNotificationsScreen({super.key});
   @override
-  State<StudentNotificationsScreen> createState() => _StudentNotificationsScreenState();
+  State<StudentNotificationsScreen> createState() =>
+      _StudentNotificationsScreenState();
 }
 
-class _StudentNotificationsScreenState extends State<StudentNotificationsScreen> {
+class _StudentNotificationsScreenState
+    extends State<StudentNotificationsScreen> {
   int selectedFilter = 0;
   final filters = ['All', 'Academic', 'Clinical', 'General'];
 

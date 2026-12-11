@@ -9,18 +9,11 @@ class PrescriptionEmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.receipt_long_outlined,
-            size: 70,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.receipt_long_outlined, size: 70, color: Colors.grey[400]),
           const SizedBox(height: 12),
           Text(
             "No prescriptions found",
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
         ],
       ),

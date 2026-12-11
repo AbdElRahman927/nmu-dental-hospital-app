@@ -61,18 +61,12 @@ class PrescriptionCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     prescription.doctorName,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 13, color: Colors.grey[600]),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     prescription.formattedDate,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[500],
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                   ),
                 ],
               ),

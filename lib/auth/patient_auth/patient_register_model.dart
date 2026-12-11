@@ -13,12 +13,7 @@ class PatientRegistrationModel {
 
   /// Convert object → JSON (for API later)
   Map<String, dynamic> toJson() {
-    return {
-      "name": name,
-      "email": email,
-      "password": password,
-      "phone": phone,
-    };
+    return {"name": name, "email": email, "password": password, "phone": phone};
   }
 
   /// Convert JSON → object (for future use)

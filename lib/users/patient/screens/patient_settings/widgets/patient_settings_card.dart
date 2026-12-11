@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 class PatientSettingsCard extends StatelessWidget {
   final List<Widget> children;
 
-  const PatientSettingsCard({
-    super.key,
-    required this.children,
-  });
+  const PatientSettingsCard({super.key, required this.children});
 
   @override
   Widget build(BuildContext context) {

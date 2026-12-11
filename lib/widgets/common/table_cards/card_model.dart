@@ -11,7 +11,4 @@ class CardModel {
     required this.number,
     this.ontap,
   });
-
-
-  
 }

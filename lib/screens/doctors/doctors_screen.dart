@@ -22,7 +22,6 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
 
   final List<String> filters = ['All', 'Active', 'On Leave', 'Inactive'];
 
-
   List<DoctorModel> get filteredDoctors {
     return doctors.where((doctor) {
       final matchFilter =

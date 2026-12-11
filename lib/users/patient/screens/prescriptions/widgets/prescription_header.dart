@@ -32,10 +32,7 @@ class PrescriptionHeader extends StatelessWidget {
           const CircleAvatar(
             radius: 26,
             backgroundColor: Colors.white,
-            child: Icon(
-              Icons.receipt_long_outlined,
-              color: Color(0xff931A23),
-            ),
+            child: Icon(Icons.receipt_long_outlined, color: Color(0xff931A23)),
           ),
           const SizedBox(width: 14),
           Expanded(

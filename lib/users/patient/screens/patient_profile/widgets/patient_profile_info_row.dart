@@ -18,10 +18,7 @@ class PatientProfileInfoRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
         children: [
-          Icon(
-            icon,
-            color: const Color(0xff931A23),
-          ),
+          Icon(icon, color: const Color(0xff931A23)),
 
           const SizedBox(width: 12),
 
@@ -31,17 +28,12 @@ class PatientProfileInfoRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.grey[600], fontSize: 12),
                 ),
 
                 Text(
                   value,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ],
             ),

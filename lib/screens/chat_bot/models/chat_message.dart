@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 
-enum ChatSender {
-  user,
-  assistant,
-  system,
-}
+enum ChatSender { user, assistant, system }
 
-enum ChatMessageStatus {
-  sending,
-  sent,
-  failed,
-}
+enum ChatMessageStatus { sending, sent, failed }
 
 extension ChatSenderUI on ChatSender {
   String get label {

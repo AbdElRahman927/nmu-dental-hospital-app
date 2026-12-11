@@ -615,10 +615,7 @@ final List<AppointmentModel> myappointments = [
   ),
 
   AppointmentModel(
-    doctor: DoctorModel(
-      name: "Dr. Mohamed Ali",
-      specialization: "Endodontics",
-    ),
+    doctor: DoctorModel(name: "Dr. Mohamed Ali", specialization: "Endodontics"),
     date: "7 May 2026",
     time: "9:00 AM",
     location: "Dental Clinic C",

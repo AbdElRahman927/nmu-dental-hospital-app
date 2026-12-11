@@ -19,10 +19,7 @@ class DiagnosisEmptyState extends StatelessWidget {
 
           Text(
             "No diagnosis records found",
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.grey[600], fontSize: 16),
           ),
         ],
       ),

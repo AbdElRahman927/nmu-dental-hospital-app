@@ -22,16 +22,14 @@ class PatientProfileActionRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         child: Row(
           children: [
-            Icon(icon,color: color),
+            Icon(icon, color: color),
 
             const SizedBox(width: 12),
 
             Expanded(
               child: Text(
                 text,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w500),
               ),
             ),
 

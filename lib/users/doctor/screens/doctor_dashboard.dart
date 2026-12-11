@@ -80,7 +80,11 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
             WelcomeBanner(
               userName: 'Dr.Ahmed Hassan',
               bannerstatavalue: ['8', '5', '2'],
-              bannerstatelabel: ['Today\'s Patients', 'Supervised Students', 'Pending Reviews'],
+              bannerstatelabel: [
+                'Today\'s Patients',
+                'Supervised Students',
+                'Pending Reviews',
+              ],
               userrole: UserRole.doctor,
             ),
             SizedBox(height: 20),

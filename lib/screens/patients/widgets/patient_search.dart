@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 class PatientSearchBar extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
-  const PatientSearchBar({
-    super.key,
-    required this.onChanged,
-  });
+  const PatientSearchBar({super.key, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +25,7 @@ class PatientSearchBar extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(
-              color: Color(0xff931A23),
-              width: 1.5,
-            ),
+            borderSide: const BorderSide(color: Color(0xff931A23), width: 1.5),
           ),
           hintText: "Search patients...",
           hintStyle: TextStyle(color: Colors.grey[400]),

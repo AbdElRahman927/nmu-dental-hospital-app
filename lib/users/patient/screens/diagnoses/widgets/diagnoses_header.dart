@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 class DiagnosisHeader extends StatelessWidget {
   final int total;
 
-  const DiagnosisHeader({
-    super.key,
-    required this.total,
-  });
+  const DiagnosisHeader({super.key, required this.total});
 
   @override
   Widget build(BuildContext context) {
@@ -15,10 +12,7 @@ class DiagnosisHeader extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xff931A23),
-            Color(0xffC92A2A),
-          ],
+          colors: [Color(0xff931A23), Color(0xffC92A2A)],
         ),
         borderRadius: BorderRadius.circular(20),
       ),

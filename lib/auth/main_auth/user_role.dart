@@ -1,6 +1,1 @@
-enum UserRole {
-  admin,
-  doctor,
-  student,
-  patient,
-}
+enum UserRole { admin, doctor, student, patient }

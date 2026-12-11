@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 class PatientAppointmentsHeader extends StatelessWidget {
   final int total;
 
-  const PatientAppointmentsHeader({
-    super.key,
-    required this.total,
-  });
+  const PatientAppointmentsHeader({super.key, required this.total});
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +19,7 @@ class PatientAppointmentsHeader extends StatelessWidget {
 
       child: Row(
         children: [
-          const Icon(
-            Icons.calendar_month,
-            color: Colors.white,
-            size: 34,
-          ),
+          const Icon(Icons.calendar_month, color: Colors.white, size: 34),
 
           const SizedBox(width: 14),
 
@@ -35,9 +28,7 @@ class PatientAppointmentsHeader extends StatelessWidget {
             children: [
               const Text(
                 "Appointments",
-                style: TextStyle(
-                  color: Colors.white70,
-                ),
+                style: TextStyle(color: Colors.white70),
               ),
 
               const SizedBox(height: 4),

@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class WidgetRowChild extends StatelessWidget {
-  const WidgetRowChild({
-    super.key,
-    required this.child1,
-    required this.child2,
-  });
+  const WidgetRowChild({super.key, required this.child1, required this.child2});
   final Widget child1;
   final Widget child2;
 

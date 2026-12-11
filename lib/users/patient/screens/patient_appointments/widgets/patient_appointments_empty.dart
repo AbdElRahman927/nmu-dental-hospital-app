@@ -19,10 +19,7 @@ class PatientAppointmentsEmpty extends StatelessWidget {
 
           Text(
             "No appointments found",
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
         ],
       ),

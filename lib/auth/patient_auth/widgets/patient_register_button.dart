@@ -17,16 +17,12 @@ class RegisterButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: const Color(0xff941419),
         padding: const EdgeInsets.symmetric(vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      child: isLoading
-          ? const CircularProgressIndicator(color: Colors.white)
-          : const Text(
-              "Register",
-              style: TextStyle(color: Colors.white),
-            ),
+      child:
+          isLoading
+              ? const CircularProgressIndicator(color: Colors.white)
+              : const Text("Register", style: TextStyle(color: Colors.white)),
     );
   }
 }

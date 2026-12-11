@@ -18,11 +18,7 @@ class PatientSettingsBanner extends StatelessWidget {
           CircleAvatar(
             radius: 28,
             backgroundColor: Colors.white24,
-            child: Icon(
-              Icons.person,
-              color: Colors.white,
-              size: 28,
-            ),
+            child: Icon(Icons.person, color: Colors.white, size: 28),
           ),
 
           SizedBox(width: 14),
@@ -43,9 +39,7 @@ class PatientSettingsBanner extends StatelessWidget {
 
               Text(
                 "Manage your account preferences",
-                style: TextStyle(
-                  color: Colors.white70,
-                ),
+                style: TextStyle(color: Colors.white70),
               ),
             ],
           ),

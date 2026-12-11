@@ -116,7 +116,9 @@ class PatientModel {
   }
 
   String get assignedDoctorDisplaySpecialization {
-    return assignedDoctor?.specialization ?? assignedDoctorSpecialization ?? '-';
+    return assignedDoctor?.specialization ??
+        assignedDoctorSpecialization ??
+        '-';
   }
 
   int get appointmentsCount => appointments?.length ?? 0;

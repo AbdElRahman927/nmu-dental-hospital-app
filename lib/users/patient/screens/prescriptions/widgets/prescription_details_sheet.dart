@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 class PrescriptionDetailsSheet extends StatelessWidget {
   final PrescriptionModel prescription;
 
-  const PrescriptionDetailsSheet({
-    super.key,
-    required this.prescription,
-  });
+  const PrescriptionDetailsSheet({super.key, required this.prescription});
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +61,10 @@ class PrescriptionDetailsSheet extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   color: statusColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(999),
@@ -163,12 +163,7 @@ class PrescriptionDetailsSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 10),
           ...items.map(
             (item) => Padding(

@@ -9,11 +9,7 @@ class ChatEmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.chat_bubble_outline,
-            size: 54,
-            color: Colors.grey[300],
-          ),
+          Icon(Icons.chat_bubble_outline, size: 54, color: Colors.grey[300]),
           const SizedBox(height: 12),
           Text(
             'Start the conversation',

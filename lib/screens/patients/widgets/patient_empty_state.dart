@@ -8,10 +8,7 @@ class PatientEmptyState extends StatelessWidget {
     return Center(
       child: Text(
         "No patients found",
-        style: TextStyle(
-          color: Colors.grey[500],
-          fontSize: 16,
-        ),
+        style: TextStyle(color: Colors.grey[500], fontSize: 16),
       ),
     );
   }
